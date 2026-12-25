@@ -116,7 +116,7 @@ function initSheets() {
     sheet.addEventListener('click', (e) => { if (e.target === sheet) close(); });
   });
 
-  document.querySelectorAll('a.tile').forEach((tile) => tile.addEventListener('click', () => { openedHere = true; }));
+  document.querySelectorAll('[data-open]').forEach((tile) => tile.addEventListener('click', () => { openedHere = sheets.some((s) => `#${slug(s)}` === tile.getAttribute('href')); }));
   addEventListener('hashchange', sync);
   addEventListener('popstate', sync);
   sync();
@@ -136,7 +136,28 @@ function initNav() {
   mark();
 }
 
+// The 3D gallery loads after the page, and only where it can run well.
+// Without it the introduction is a normal section and nothing is lost.
+async function initTour() {
+  const section = document.querySelector('.tour');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!document.createElement('canvas').getContext('webgl2')) return;
+  try {
+    const { startTour, SCREENS } = await import('./tour.js');
+    const jump = scrollY > innerHeight * 0.5 ? document.documentElement.scrollHeight : 0;
+    section.style.setProperty('--screens', SCREENS + 1);
+    section.classList.add('live');
+    if (jump) scrollBy({ top: document.documentElement.scrollHeight - jump, behavior: 'instant' });
+    const get = (id) => document.getElementById(id);
+    await startTour({ section, view: get('view'), hero: section.querySelector('.hero'), ui: { room: get('room'), open: get('open'), bar: get('track'), fade: get('fade') } });
+  } catch (error) {
+    section.classList.remove('live');
+    console.error('Gallery unavailable', error);
+  }
+}
+
 initArm();
+initTour();
 initCopy();
 initForm();
 initFilters();
