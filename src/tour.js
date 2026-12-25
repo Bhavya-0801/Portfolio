@@ -301,7 +301,6 @@ export async function startTour({ section, view, hero, ui }) {
       shown = active; ui.open.hidden = !active; view.style.cursor = active ? 'pointer' : '';
       if (active) { ui.open.href = `#${active.id === 'arm' ? 'arm-tile' : active.id}`; ui.open.textContent = active.id === 'arm' ? 'Try the robot arm' : `Open ${active.title}`; }
     }
-    ui.bar.style.transform = `scaleX(${clamp(s / SCREENS)})`;
     ui.fade.style.opacity = smooth(SCREENS - 0.4, SCREENS - 0.02, s);
   }
 

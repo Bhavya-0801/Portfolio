@@ -149,7 +149,7 @@ async function initTour() {
     section.classList.add('live');
     if (jump) scrollBy({ top: document.documentElement.scrollHeight - jump, behavior: 'instant' });
     const get = (id) => document.getElementById(id);
-    await startTour({ section, view: get('view'), hero: section.querySelector('.hero'), ui: { open: get('open'), bar: get('track'), fade: get('fade') } });
+    await startTour({ section, view: get('view'), hero: section.querySelector('.hero'), ui: { open: get('open'), fade: get('fade') } });
   } catch (error) {
     section.classList.remove('live');
     console.error('Scrolling story unavailable', error);

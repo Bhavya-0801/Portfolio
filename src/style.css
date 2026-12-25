@@ -64,8 +64,6 @@ h2 { font-size: clamp(2rem, 3.2vw, 3rem); }
 .tour-ui .button { background: var(--cream); color: var(--ink); grid-column: 2; }
 .tour-ui .button:hover { background: var(--sand); }
 .skip-tour { grid-column: 3; justify-self: end; }
-.track { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: rgb(38 26 20 / .5); overflow: hidden; }
-.track i { display: block; height: 100%; background: var(--cream); transform: scaleX(0); transform-origin: 0 0; }
 .hero { z-index: 2; }
 .live .fade { display: block; position: absolute; inset: 0; z-index: 2; background: var(--cream); opacity: 0; pointer-events: none; }
 
