@@ -1,14 +1,14 @@
-/* Burgundy, sand and cream, from the original portfolio. Change a colour here and it changes everywhere. */
+/* Terracotta and sand, with lighter tints of the same two. Change a colour here and it changes everywhere. */
 @font-face { font-family: Schibsted; src: url(./fonts/schibsted-grotesk.woff2) format('woff2'); font-weight: 400 900; font-display: swap; }
 :root {
   color-scheme: light;
-  --ink: #201a18;
-  --burgundy: #722f37;
-  --sand: #e8dcc6;
-  --card: #efe4d6;
-  --cream: #faf7f2;
-  --line: #e5dacb;
-  --quiet: #49413b;
+  --ink: #261a14;
+  --terracotta: #7a3e26;
+  --sand: #dfbfa0;
+  --card: #f1e2d3;
+  --cream: #fcf8f4;
+  --line: #e9d9c9;
+  --quiet: #54453b;
   --round: 18px;
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
@@ -19,13 +19,13 @@ h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
 img, svg { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: .2em; }
-:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--terracotta); outline-offset: 3px; }
 h1, h2, h3 { font-weight: 700; letter-spacing: -.025em; line-height: 1.1; text-wrap: balance; }
 h1 { font-size: clamp(2.25rem, 4.3vw, 3.75rem); max-width: 14em; }
 h2 { font-size: clamp(1.625rem, 2.4vw, 2.125rem); }
 .skip { position: absolute; left: 1rem; top: -5rem; z-index: 9; background: var(--ink); color: #fff; padding: .75rem 1rem; }
 .skip:focus { top: 1rem; }
-.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .5rem 1.375rem; border: 0; border-radius: 10px; background: var(--burgundy); color: #fff; font: 600 1.0625rem/1.2 Schibsted, sans-serif; text-decoration: none; cursor: pointer; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .5rem 1.375rem; border: 0; border-radius: 10px; background: var(--terracotta); color: #fff; font: 600 1.0625rem/1.2 Schibsted, sans-serif; text-decoration: none; cursor: pointer; }
 .button:hover { background: var(--ink); }
 .button:disabled { opacity: .6; cursor: progress; }
 
@@ -62,7 +62,7 @@ section { scroll-margin-top: 2rem; }
 .fact { font-weight: 600; }
 .more { display: inline-block; margin-top: 1rem; padding-block: .2rem; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
 a.tile:hover .more, a.more:hover { text-decoration-thickness: 3px; }
-.burgundy { background: var(--burgundy); color: #fff; }
+.terracotta { background: var(--terracotta); color: #fff; }
 .card { background: var(--card); }
 .ink { background: var(--ink); color: #fff; }
 .white { background: #fff; }
@@ -75,7 +75,7 @@ a.tile.shot:hover img { transform: translateY(-8px); }
 .tile .dog { width: 100%; aspect-ratio: 450 / 300; padding: 1.5rem 1.5rem 1.5rem 0; }
 [hidden] { display: none !important; }
 
-.d-far { fill: none; stroke: #551d24; stroke-width: 20; stroke-linejoin: round; stroke-linecap: round; }
+.d-far { fill: none; stroke: #562918; stroke-width: 20; stroke-linejoin: round; stroke-linecap: round; }
 .d-near { fill: none; stroke: #fff; stroke-width: 20; stroke-linejoin: round; stroke-linecap: round; }
 .d-body { fill: var(--ink); } .d-pale { fill: #fff; } .d-hot { fill: var(--sand); }
 .d-line { fill: none; stroke: #fff; stroke-width: 2; }
@@ -87,16 +87,16 @@ a.tile.shot:hover img { transform: translateY(-8px); }
 .curve .y { fill: var(--quiet); }
 .curve .grid { display: inline; stroke: var(--line); stroke-width: 1.5; }
 .curve .gap { fill: var(--card); }
-.curve .bar { fill: none; stroke: #b7a89a; stroke-width: 6; }
-.curve .err { stroke: var(--burgundy); stroke-width: 2; }
-.curve circle { fill: var(--burgundy); }
+.curve .bar { fill: none; stroke: #c39a75; stroke-width: 6; }
+.curve .err { stroke: var(--terracotta); stroke-width: 2; }
+.curve circle { fill: var(--terracotta); }
 
 #arm { width: 100%; max-height: 27rem; padding: 1rem; touch-action: pan-y; }
-.shadow { fill: #c8bcaf; } .plinth { fill: var(--ink); } .plate { fill: #49413b; }
+.shadow { fill: #c9a582; } .plinth { fill: var(--ink); } .plate { fill: #54382b; }
 .mark { stroke: #fff; stroke-width: 7; stroke-linecap: round; }
 #links .edge { stroke: var(--ink); stroke-linecap: round; }
 #links .stick { stroke: #fff; stroke-linecap: round; }
-#links .motor { fill: var(--burgundy); stroke: var(--ink); stroke-width: 4; }
+#links .motor { fill: var(--terracotta); stroke: var(--ink); stroke-width: 4; }
 #links .hub { fill: #fff; stroke: var(--ink); stroke-width: 4; }
 #links .claw { fill: none; stroke: var(--ink); stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
 .servos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem 1.5rem; margin-top: 1.25rem; }
@@ -104,7 +104,7 @@ a.tile.shot:hover img { transform: translateY(-8px); }
 .servos output { font-variant-numeric: tabular-nums; }
 .servos input { grid-column: 1 / -1; width: 100%; height: 2.25rem; margin: 0; accent-color: var(--ink); cursor: grab; }
 .arm-tile :focus-visible { outline-color: var(--ink); }
-.contact :focus-visible, .button:focus-visible, .burgundy:focus-visible, .ink:focus-visible { outline-color: var(--sand); }
+.contact :focus-visible, .button:focus-visible, .terracotta:focus-visible, .ink:focus-visible { outline-color: var(--sand); }
 .panel .button:focus-visible, .sheet .button:focus-visible, a.tile:focus-visible { outline-color: var(--ink); }
 .touch { display: none; }
 @media (hover: none) { .touch { display: inline; } .mouse { display: none; } }
@@ -125,11 +125,11 @@ dl { margin-top: 1.5rem; }
 dl div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding-block: .75rem; border-top: 1px solid var(--line); }
 dt { font-weight: 700; }
 
-.contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; margin-top: clamp(3.5rem, 7vw, 6rem); padding: clamp(1.5rem, 3.5vw, 3rem); border-radius: var(--round); background: var(--burgundy); color: #fff; }
+.contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; margin-top: clamp(3.5rem, 7vw, 6rem); padding: clamp(1.5rem, 3.5vw, 3rem); border-radius: var(--round); background: var(--terracotta); color: #fff; }
 .contact h2 + p { margin-block: .75rem 1.5rem; }
 .mail { font-weight: 700; font-size: 1.1875rem; overflow-wrap: anywhere; }
 .plain { min-height: 2.75rem; margin-top: 1rem; padding: .4rem 1.1rem; border: 1px solid #fff; border-radius: 10px; background: none; color: #fff; font: 600 1rem/1 Schibsted, sans-serif; cursor: pointer; }
-.plain:hover { background: #fff; color: var(--burgundy); }
+.plain:hover { background: #fff; color: var(--terracotta); }
 .contact .button { background: var(--sand); color: var(--ink); }
 .contact .button:hover { background: #fff; }
 .field { margin-bottom: 1rem; }
@@ -144,7 +144,7 @@ footer { padding-top: 2rem; color: var(--quiet); }
 .sheet { width: min(54rem, 100%); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: #fff; color: var(--ink); overscroll-behavior: contain; }
 .sheet[open] { animation: slide .28s ease-out; }
 @keyframes slide { from { transform: translateX(6rem); opacity: 0; } }
-.sheet::backdrop { background: rgb(32 26 24 / .6); }
+.sheet::backdrop { background: rgb(38 26 20 / .6); }
 .sheet-bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; padding: .6rem clamp(1rem, 4vw, 2.5rem); background: #fff; border-bottom: 1px solid var(--line); }
 .sheet-bar button { min-height: 2.75rem; padding: .4rem 0; border: 0; background: none; color: var(--ink); font: 600 1rem/1 Schibsted, sans-serif; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
 .art { padding: clamp(1.25rem, 4vw, 2.5rem); }
