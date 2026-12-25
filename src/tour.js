@@ -1,47 +1,49 @@
-// The 3D gallery at the top of the page. Scrolling walks the camera through
-// three rooms and stops in front of each project.
+// The scrolling story at the top of the page. Scrolling assembles SAJAG part by
+// part, then walks it along a railway track past the other projects, from
+// morning to night and back to morning.
 import {
   AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, CircleGeometry, Color,
-  CylinderGeometry, ExtrudeGeometry, Fog, Group, HemisphereLight, Mesh, MeshBasicMaterial, MeshStandardMaterial,
-  Path, PerspectiveCamera, PlaneGeometry, PointLight, Points, PointsMaterial, RepeatWrapping, Scene, Shape,
+  CylinderGeometry, DirectionalLight, Group, HemisphereLight, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial,
+  MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, Points, PointsMaterial, Scene, Shape, ShapeGeometry,
   SphereGeometry, SRGBColorSpace, WebGLRenderer,
 } from 'three';
 
-const C = { terracotta: '#7a3e26', deep: '#4d2516', sand: '#dfbfa0', card: '#f1e2d3', cream: '#fcf8f4', ink: '#261a14' };
-const WALL = 7; // distance from the centre line to each wall
-const TOP = 6.6;
+const C = { terracotta: '#7a3e26', sand: '#dfbfa0', card: '#f1e2d3', cream: '#fcf8f4', ink: '#261a14' };
 
-const ROOMS = [
-  { name: 'Robots', from: 14, to: -32, wall: C.terracotta, trim: C.sand, floor: ['#c79a72', '#d9b48d', '#b98860'], fog: '#3a1d11' },
-  { name: 'Web apps', from: -42, to: -88, wall: C.sand, trim: C.terracotta, floor: ['#6b3520', '#7a3e26', '#5b2c1a'], fog: '#c9a582' },
-  { name: 'Science', from: -98, to: -132, wall: '#33221a', trim: C.sand, floor: ['#2b1d16', '#3a281e', '#231711'], fog: '#1a110c' },
-];
-
+// What each stretch of scrolling adds to the robot. Text lives in index.html (.step).
+const STEPS = 5;
 const STOPS = [
-  { id: 'sajag', room: 0, z: -10, side: -1, title: 'SAJAG', text: 'A four-legged robot that inspects railway areas too risky to send a person into. 7th of 100 teams.', model: 'dog' },
-  { id: 'arm', room: 0, z: -24, side: 1, title: 'Robot arm', text: 'It watches your hand through a webcam and copies it with four servos.', model: 'arm' },
-  { id: 'offerline', room: 1, z: -51, side: -1, title: 'Offerline', text: 'One place for a student to run their whole placement season.' },
-  { id: 'casely', room: 1, z: -65, side: 1, title: 'Casely', text: 'Turns case files into a timeline, a network of people and a money trail.' },
-  { id: 'aarogya', room: 1, z: -79, side: -1, title: 'Aarogya Darpan', text: 'Hospital records, appointments and prescriptions in one system.' },
-  { id: 'cosmatrix', room: 2, z: -108, side: 1, title: 'COSMATRIX', text: 'Shows where dark matter turns up in 175 real galaxies.' },
+  { id: 'arm', x: 18, title: 'Robot arm', text: 'It watches your hand through a webcam and copies it with four servos.', model: true },
+  { id: 'offerline', x: 35, title: 'Offerline', text: 'One place for a student to run their whole placement season.' },
+  { id: 'casely', x: 52, title: 'Casely', text: 'Turns case files into a timeline, a network of people and a money trail.' },
+  { id: 'aarogya', x: 69, title: 'Aarogya Darpan', text: 'Hospital records, appointments and prescriptions in one system.' },
+  { id: 'cosmatrix', x: 88, title: 'COSMATRIX', text: 'Shows where dark matter turns up in 175 real galaxies.' },
 ];
+const END = 106;
+
+// Colours of the day by distance along the track: sky, far hills, middle hills, near hills, ground, sun
+const DAY = [
+  [0, '#fcf8f4', '#f3e5d7', '#ead2ba', '#dfbfa0', '#e8d2bb', '#efc79a'],
+  [35, '#f7dfc6', '#e6bf9a', '#d09a6e', '#b8774c', '#d2a57b', '#e9945a'],
+  [66, '#cf8860', '#ab6040', '#83432a', '#632f1c', '#8f4f33', '#f3c08c'],
+  [84, '#1b110c', '#291912', '#33211a', '#402a20', '#2c1c15', '#1b110c'],
+  [93, '#1b110c', '#291912', '#33211a', '#402a20', '#2c1c15', '#1b110c'],
+  [98, '#e9b48c', '#cc8a60', '#a9643f', '#874a2d', '#b47650', '#f8d6a8'],
+  [END, '#fcf8f4', '#f3e5d7', '#ead2ba', '#dfbfa0', '#e8d2bb', '#efc79a'],
+].map(([x, ...colors]) => [x, colors.map((c) => new Color(c))]);
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+const mix = (a, b, t) => a + (b - a) * t;
 
-// Scroll timeline, in screens: the intro slides away, then walk, stop, walk, stop.
-const HERO = 1;
-const HOLD = 0.9;
-const timeline = [];
-let total = HERO;
-STOPS.forEach((stop, i) => {
-  const walk = i === 0 ? 1 : stop.room !== STOPS[i - 1].room ? 1.7 : 1.15;
-  timeline.push({ start: total, arrive: total + walk, leave: total + walk + HOLD });
-  total += walk + HOLD;
-});
-const EXIT = total;
-total += 1.3;
-export const SCREENS = total;
+// Scroll timeline, in screens
+const HERO = 0.8;
+const STEP = 0.75;
+const HOLD = 0.75;
+const BUILT = HERO + STEPS * STEP;
+const timeline = STOPS.map((_, i) => ({ start: BUILT + i * (1.15 + HOLD), arrive: BUILT + i * (1.15 + HOLD) + 1.15, leave: BUILT + (i + 1) * (1.15 + HOLD) }));
+const EXIT = timeline.at(-1).leave;
+export const SCREENS = EXIT + 1.1;
 
 function canvas(w, h, draw) {
   const el = document.createElement('canvas');
@@ -50,38 +52,6 @@ function canvas(w, h, draw) {
   const map = new CanvasTexture(el);
   map.colorSpace = SRGBColorSpace;
   map.anisotropy = 8;
-  return map;
-}
-
-function parquet([a, b, c]) {
-  const map = canvas(512, 512, (g) => {
-    const n = 4; const w = 512 / n; const h = 64;
-    for (let col = 0; col < n; col += 1) {
-      for (let row = -3; row < 11; row += 1) {
-        const lean = col % 2 ? w : 0; const y = row * h;
-        g.fillStyle = [a, b, a, c][(row + 3 + col) % 4];
-        g.beginPath();
-        g.moveTo(col * w, y + lean); g.lineTo((col + 1) * w, y + w - lean);
-        g.lineTo((col + 1) * w, y + w - lean + h); g.lineTo(col * w, y + lean + h);
-        g.closePath(); g.fill();
-        g.strokeStyle = 'rgb(0 0 0 / .22)'; g.lineWidth = 2; g.stroke();
-      }
-    }
-  });
-  map.wrapS = map.wrapT = RepeatWrapping;
-  return map;
-}
-
-function panelling(wall) {
-  const map = canvas(512, 512, (g) => {
-    g.fillStyle = wall; g.fillRect(0, 0, 512, 512);
-    [[60, 40, 392, 270], [60, 356, 392, 116]].forEach(([x, y, w, h]) => {
-      g.lineWidth = 6;
-      g.strokeStyle = 'rgb(0 0 0 / .2)'; g.strokeRect(x, y, w, h);
-      g.strokeStyle = 'rgb(255 255 255 / .1)'; g.strokeRect(x + 7, y + 7, w - 14, h - 14);
-    });
-  });
-  map.wrapS = map.wrapT = RepeatWrapping;
   return map;
 }
 
@@ -139,26 +109,44 @@ function panelMap(stop, tall, image) {
   });
 }
 
-const solid = (color, more) => new MeshStandardMaterial({ color, roughness: 0.75, ...more });
+const solid = (color, more) => new MeshStandardMaterial({ color, roughness: 0.7, ...more });
+const flat = (color) => new MeshBasicMaterial({ color });
 const box = (w, h, d, material) => new Mesh(new BoxGeometry(w, h, d), material);
+const ball = (r, material) => new Mesh(new SphereGeometry(r, 22, 16), material);
 const at = (mesh, x, y, z) => { mesh.position.set(x, y, z); return mesh; };
 
+// SAJAG as separate parts. Each part knows where it belongs, where it floats
+// before assembly, and which step brings it in.
 function makeDog() {
-  const dog = new Group(); const legs = [];
-  const [dark, white, hot] = [solid(C.ink), solid('#ffffff'), solid(C.sand, { roughness: 0.4 })];
-  dog.add(at(box(2.3, 0.5, 0.95, dark), 0, 1.55, 0), at(box(0.55, 0.5, 0.6, dark), 1.4, 1.78, 0));
-  dog.add(at(new Mesh(new SphereGeometry(0.13, 20, 14), hot), 1.7, 1.86, 0));
-  [-0.13, 0.13].forEach((z) => dog.add(at(new Mesh(new SphereGeometry(0.07, 14, 10), white), 1.68, 1.64, z)));
-  dog.add(at(new Mesh(new CylinderGeometry(0.17, 0.17, 0.16, 24), hot), -0.8, 1.86, 0), at(box(0.6, 0.06, 0.5, white), 0, 1.82, 0));
+  const dog = new Group(); const parts = []; const legs = [];
+  const [shell, white, joint, dark] = [solid('#9a4f30'), solid('#ffffff'), solid(C.sand, { roughness: 0.4 }), solid(C.ink)];
+  const part = (step, home, away, turn, ...meshes) => {
+    const g = at(new Group(), ...home); g.add(...meshes); dog.add(g); parts.push({ g, home, away, turn, step }); return g;
+  };
+  part(0, [0, 1.55, 0], [0, 0.55, 0], [0.25, 0.5, 0.12], box(2.3, 0.5, 0.95, shell), at(box(2.32, 0.08, 0.6, dark), 0, -0.05, 0));
   [[-0.95, 0.52], [0.95, 0.52], [-0.95, -0.52], [0.95, -0.52]].forEach(([x, z], i) => {
-    const hip = at(new Group(), x, 1.42, z); const knee = at(new Group(), 0, -0.72, 0);
-    hip.add(box(0.3, 0.3, 0.26, hot), at(box(0.17, 0.72, 0.17, white), 0, -0.36, 0), knee);
-    knee.add(box(0.25, 0.25, 0.24, hot), at(box(0.15, 0.68, 0.15, white), 0, -0.34, 0));
-    dog.add(hip); legs.push({ hip, knee, phase: i === 0 || i === 3 ? 0 : Math.PI });
+    const hip = new Group(); const knee = at(new Group(), 0, -0.72, 0);
+    hip.add(box(0.3, 0.3, 0.26, joint), at(box(0.17, 0.72, 0.17, white), 0, -0.36, 0), knee);
+    knee.add(box(0.25, 0.25, 0.24, joint), at(box(0.15, 0.68, 0.15, white), 0, -0.34, 0), at(ball(0.1, dark), 0, -0.68, 0));
+    part(1 + i * 0.12, [x, 1.42, z], [x * 0.75, -0.3 + (i % 2) * 0.45, z * 1.5], [z * 1.6, 0.4, x * 0.8], hip);
+    legs.push({ hip, knee, phase: i === 0 || i === 3 ? 0 : Math.PI });
   });
-  dog.userData.move = (t) => {
-    legs.forEach(({ hip, knee, phase }) => { hip.rotation.z = -0.35 + Math.sin(t + phase) * 0.32; knee.rotation.z = 0.7 + Math.max(0, Math.cos(t + phase)) * 0.45; });
-    dog.position.y = dog.userData.base + Math.abs(Math.sin(t)) * 0.05;
+  const pins = []; for (let i = 0; i < 6; i += 1) pins.push(at(box(0.05, 0.03, 0.62, joint), -0.25 + i * 0.1, -0.02, 0));
+  part(2, [0, 1.84, 0], [-0.2, 1.4, 0.3], [0.9, 0.6, 0], box(0.66, 0.08, 0.5, dark), at(box(0.3, 0.06, 0.28, white), 0, 0.06, 0), ...pins);
+  part(3, [1.4, 1.78, 0], [0.5, 0.95, 0.2], [0.2, -0.7, 0.3], box(0.55, 0.5, 0.6, shell), at(ball(0.13, dark), 0.27, 0.09, 0), at(ball(0.07, white), 0.33, 0.12, 0),
+    at(ball(0.075, joint), 0.27, -0.13, -0.13), at(ball(0.075, joint), 0.27, -0.13, 0.13));
+  part(3.25, [-0.8, 1.88, 0], [-0.75, 1.15, 0.2], [0.5, 0, 0.7], new Mesh(new CylinderGeometry(0.17, 0.17, 0.18, 26), joint), at(new Mesh(new CylinderGeometry(0.12, 0.12, 0.05, 26), dark), 0, 0.1, 0));
+  dog.userData.build = (s, time, spread) => parts.forEach(({ g, home, away, turn, step }, i) => {
+    const start = HERO + step * STEP - 0.25; const loose = 1 - smooth(start, start + 0.6, s);
+    const bob = Math.sin(time * 0.9 + i * 1.7) * 0.07 * loose;
+    g.position.set(home[0] + away[0] * loose * spread, home[1] + away[1] * loose * Math.min(1, spread * 1.1) + bob, home[2] + away[2] * loose);
+    g.rotation.set(turn[0] * loose, (turn[1] + Math.sin(time * 0.4 + i) * 0.15) * loose, turn[2] * loose);
+  });
+  dog.userData.move = (t, stride) => {
+    legs.forEach(({ hip, knee, phase }) => {
+      hip.rotation.z = mix(-0.32, -0.35 + Math.sin(t + phase) * 0.36, stride); knee.rotation.z = mix(0.62, 0.68 + Math.max(0, Math.cos(t + phase)) * 0.5, stride);
+    });
+    dog.position.y = Math.abs(Math.sin(t)) * 0.06 * stride + 0.08;
   };
   return dog;
 }
@@ -182,18 +170,20 @@ function makeArm() {
   return arm;
 }
 
-function twist(scene, from, to, colors) {
-  const frames = []; const count = 18; const gap = (from - to) / count;
-  for (let i = 0; i < count; i += 1) {
-    const outer = new Shape([[-12, -12], [12, -12], [12, 12], [-12, 12]].map(([x, y]) => ({ x, y })));
-    const r = 2.75; const hole = new Path();
-    hole.moveTo(-r, -r); hole.lineTo(-r, r); hole.lineTo(r, r); hole.lineTo(r, -r); hole.closePath();
-    outer.holes.push(hole);
-    const mesh = new Mesh(new ExtrudeGeometry(outer, { depth: gap * 0.55, bevelEnabled: false }), solid(new Color(colors[0]).lerp(new Color(colors[1]), i / count)));
-    mesh.position.set(0, 2.6, from - (i + 1) * gap);
-    scene.add(mesh); frames.push(mesh);
+// A long ridge of dunes, with an old hill fort on one of the crests
+function ridge(z, base, size, seed, material, fort) {
+  const shape = new Shape(); const [from, to] = [-70, 190]; shape.moveTo(from, -6);
+  const y = (x) => base + (Math.sin(x * 0.07 / size + seed) + Math.sin(x * 0.031 / size + seed * 2.3) * 1.4) * size;
+  for (let x = from; x <= to; x += 1.5) {
+    if (fort && x > fort && x < fort + 15) {
+      const top = y(fort + 7) + 1.1; const step = Math.round((x - fort) / 1.5);
+      const tower = step === 2 || step === 8; const h = top + (tower ? 1.5 : 0);
+      shape.lineTo(x, h);
+      if (tower) { for (let a = 0; a <= 6; a += 1) shape.lineTo(x + 0.75 - Math.cos((a / 6) * Math.PI) * 0.65, h + 0.15 + Math.sin((a / 6) * Math.PI) * 0.8); shape.lineTo(x + 1.45, h); } else [0.3, 0.6, 0.9, 1.2].forEach((dx, k) => { shape.lineTo(x + dx, h + (k % 2 ? 0 : 0.28)); shape.lineTo(x + dx + 0.15, h + (k % 2 ? 0 : 0.28)); });
+    } else shape.lineTo(x, y(x));
   }
-  return (camZ) => frames.forEach((mesh, i) => { mesh.rotation.z = (i / (count - 1)) * (Math.PI / 2) + clamp((camZ - from) / 30, 0, 1) * 0.9 * (i / count); });
+  shape.lineTo(to, -6);
+  return at(new Mesh(new ShapeGeometry(shape), material), 0, 0, z);
 }
 
 export async function startTour({ section, view, hero, ui }) {
@@ -202,112 +192,117 @@ export async function startTour({ section, view, hero, ui }) {
   const images = {};
   await Promise.all(['offerline', 'casely', 'aarogya'].map(async (id) => {
     const img = new Image(); img.src = document.querySelector(`.tile[href="#${id}"] img`).src;
-    try { await img.decode(); images[id] = img; } catch { /* the panel still shows its text */ }
+    try { await img.decode(); images[id] = img; } catch { /* the board still shows its text */ }
   }));
 
-  const scene = new Scene();
-  scene.fog = new Fog(ROOMS[0].fog, 14, 46);
-  scene.background = new Color(ROOMS[0].fog);
-  const camera = new PerspectiveCamera(55, 1, 0.1, 80);
-  scene.add(new HemisphereLight('#ffffff', '#9a7c68', 1.7), new AmbientLight('#ffffff', 0.55));
-  const lamp = new PointLight('#fff1e2', 20, 24, 1.6); scene.add(lamp);
+  const scene = new Scene(); scene.background = new Color(C.cream);
+  const camera = new PerspectiveCamera(40, 1, 0.1, 160);
+  const sunlight = new DirectionalLight('#fff3e4', 1.7); sunlight.position.set(-4, 9, 8);
+  scene.add(new HemisphereLight('#ffffff', '#c79f7c', 1.5), new AmbientLight('#ffffff', 0.5), sunlight, sunlight.target);
 
-  const runner = new Mesh(new PlaneGeometry(2.2, 150), solid(C.terracotta)); runner.rotation.x = -Math.PI / 2; scene.add(at(runner, 0, 0.02, -60));
-  const runner2 = new Mesh(new PlaneGeometry(2.2, 46), solid(C.sand)); runner2.rotation.x = -Math.PI / 2; scene.add(at(runner2, 0, 0.03, -65));
+  // Land and sky
+  const paint = { far: flat('#fff'), mid: flat('#fff'), near: flat('#fff'), ground: flat('#fff'), sun: flat('#fff') };
+  scene.add(ridge(-46, 3.6, 2.4, 0.6, paint.far), ridge(-32, 2.6, 2, 2.1, paint.mid, 46), ridge(-20, 0.6, 1.1, 4.2, paint.near));
+  const ground = new Mesh(new PlaneGeometry(320, 40), paint.ground); ground.rotation.x = -Math.PI / 2; scene.add(at(ground, 50, -0.1, 0));
+  const sun = new Mesh(new CircleGeometry(4.2, 60), paint.sun); scene.add(sun);
 
-  ROOMS.forEach((room) => {
-    const from = room.from + (room === ROOMS[0] ? 0 : 10); const length = from - room.to; const mid = (from + room.to) / 2;
-    const floorMap = parquet(room.floor); floorMap.repeat.set(WALL * 2 / 3, length / 3);
-    const floor = new Mesh(new PlaneGeometry(WALL * 2, length), new MeshStandardMaterial({ map: floorMap, roughness: 0.6 })); floor.rotation.x = -Math.PI / 2; scene.add(at(floor, 0, 0, mid));
-    const roof = new Mesh(new PlaneGeometry(WALL * 2, length), solid(new Color(room.wall).multiplyScalar(0.55))); roof.rotation.x = Math.PI / 2; scene.add(at(roof, 0, TOP, mid));
-    [-1, 1].forEach((side) => {
-      const map = panelling(room.wall); map.repeat.set(length / 5, 1);
-      const wall = new Mesh(new PlaneGeometry(length, TOP), new MeshStandardMaterial({ map, roughness: 0.85 })); wall.rotation.y = -side * Math.PI / 2; scene.add(at(wall, side * WALL, TOP / 2, mid));
-      scene.add(at(box(0.12, 0.3, length, solid(room.trim)), side * (WALL - 0.05), 0.15, mid), at(box(0.2, 0.18, length, solid(room.trim)), side * (WALL - 0.08), TOP - 0.35, mid));
-    });
-  });
-  scene.add(at(box(WALL * 2, TOP, 0.2, solid(ROOMS[2].wall)), 0, TOP / 2, ROOMS[2].to - 0.2));
-  scene.add(at(box(4.4, 5.1, 0.2, solid(C.sand)), 0, 2.55, ROOMS[2].to - 0.1), at(new Mesh(new PlaneGeometry(3.8, 4.8), new MeshBasicMaterial({ color: C.cream, fog: false })), 0, 2.4, ROOMS[2].to + 0.03));
-  const twists = [twist(scene, -32, -42, [C.terracotta, C.sand]), twist(scene, -88, -98, [C.sand, '#33221a'])];
+  // Railway track and telegraph poles
+  const [steel, wood] = [solid('#8d7666', { metalness: 0.4, roughness: 0.45 }), solid('#5c3422')];
+  [-0.95, 0.95].forEach((z) => scene.add(at(box(200, 0.12, 0.1, steel), 60, 0.06, z)));
+  const sleepers = new InstancedMesh(new BoxGeometry(0.32, 0.08, 2.7), wood, 220); const m = new Matrix4();
+  for (let i = 0; i < 220; i += 1) sleepers.setMatrixAt(i, m.makeTranslation(-38 + i * 0.9, -0.03, 0)); scene.add(sleepers);
+  for (let x = 11; x < 130; x += 8.5) { scene.add(at(box(0.12, 6.4, 0.12, wood), x, 3.1, -6.5), at(box(1.3, 0.1, 0.1, wood), x, 5.7, -6.5)); }
+  [5.72, 5.95].forEach((y) => scene.add(at(box(120, 0.025, 0.025, wood), 71, y, -6.5)));
 
-  // Dust in the light, and a small spiral galaxy in the science room
+  // Night sky
   const dot = canvas(32, 32, (g) => { g.fillStyle = '#fff'; g.beginPath(); g.arc(16, 16, 15, 0, 7); g.fill(); });
+  const R = Math.random;
   const scatter = (n, size, color, place) => {
     const pos = new Float32Array(n * 3); for (let i = 0; i < n; i += 1) pos.set(place(i), i * 3);
     const geo = new BufferGeometry(); geo.setAttribute('position', new BufferAttribute(pos, 3));
-    const pts = new Points(geo, new PointsMaterial({ size, color, map: dot, alphaTest: 0.4, transparent: true, opacity: 0.85 })); scene.add(pts); return pts;
+    const pts = new Points(geo, new PointsMaterial({ size, color, map: dot, transparent: true, depthWrite: false, opacity: 0 })); scene.add(pts); return pts;
   };
-  const R = Math.random;
-  const dust = scatter(420, 0.045, '#ffe9cf', () => [(R() - 0.5) * 13, R() * TOP, 10 - R() * 140]);
-  const galaxy = scatter(2600, 0.05, '#f3d3ae', (i) => { const r = 0.2 + R() ** 0.7 * 4.6; const a = r * 1.25 + (i % 2) * Math.PI + (R() - 0.5) * 0.7; return [Math.cos(a) * r, (R() - 0.5) * 0.35 * (1.2 - r / 5), Math.sin(a) * r]; });
-  galaxy.position.set(0, 3.3, -120); galaxy.rotation.x = 0.45;
+  const stars = scatter(500, 0.22, '#f6dfc6', () => [40 + R() * 100, 8 + R() * 34, -50]);
+  const galaxy = scatter(3000, 0.17, '#f0c79c', (i) => { const r = 0.4 + R() ** 0.7 * 11; const a = r * 0.55 + (i % 2) * Math.PI + (R() - 0.5) * 0.7; return [Math.cos(a) * r, Math.sin(a) * r, (R() - 0.5) * 0.6]; });
+  galaxy.rotation.order = 'XYZ';
 
-  const shade = canvas(128, 128, (g) => { const f = g.createRadialGradient(64, 64, 8, 64, 64, 64); f.addColorStop(0, 'rgb(0 0 0 / .55)'); f.addColorStop(1, 'rgb(0 0 0 / 0)'); g.fillStyle = f; g.fillRect(0, 0, 128, 128); });
-  const movers = {};
-  STOPS.forEach((stop) => {
-    stop.group = at(new Group(), stop.side * WALL, 0, stop.z); stop.group.rotation.y = -stop.side * Math.PI / 2; scene.add(stop.group);
-    if (stop.model) {
-      const stand = new Group(); stop.stand = stand; stop.group.add(stand);
-      const plinth = box(3.6, 0.9, 1.7, solid(stop.model === 'dog' ? C.sand : C.card)); stand.add(at(plinth, 0, 0.45, 0));
-      const blob = new Mesh(new CircleGeometry(2.9, 32), new MeshBasicMaterial({ map: shade, transparent: true, depthWrite: false })); blob.rotation.x = -Math.PI / 2; blob.scale.y = 0.6; stand.add(at(blob, 0, 0.04, 0));
-      const model = stop.model === 'dog' ? makeDog() : makeArm(); model.userData.base = 0.92; model.position.y = 0.92;
-      model.scale.setScalar(stop.model === 'dog' ? 1.05 : 0.95); stand.add(model); movers[stop.model] = model.userData.move;
-    }
-  });
+  const shade = canvas(128, 128, (g) => { const f = g.createRadialGradient(64, 64, 8, 64, 64, 64); f.addColorStop(0, 'rgb(38 20 10 / .5)'); f.addColorStop(1, 'rgb(38 20 10 / 0)'); g.fillStyle = f; g.fillRect(0, 0, 128, 128); });
+  const shadow = (r, squash) => { const b = new Mesh(new CircleGeometry(r, 32), new MeshBasicMaterial({ map: shade, transparent: true, depthWrite: false })); b.rotation.x = -Math.PI / 2; b.scale.y = squash; return b; };
+  const dog = makeDog(); const dogShadow = shadow(2.1, 0.5); scene.add(dog, at(dogShadow, 0, 0.13, 0));
 
-  let tall = null; let pose = [];
+  const arm = makeArm(); const armStand = new Group(); 
+  const crate = box(2.1, 1, 1.5, solid(C.card)); armStand.add(arm, crate, at(shadow(1.9, 0.6), 0, 0.02, 0));
+  STOPS.forEach((stop) => { stop.group = at(new Group(), stop.x, 0, -2.6); scene.add(stop.group); if (stop.model) stop.group.add(armStand); });
+
+  let tall = null; let D = 9; let T = 0.36; let A = 1.6;
   function layout() {
-    const w = view.clientWidth; const h = view.clientHeight; const aspect = w / h;
+    const w = view.clientWidth; const h = view.clientHeight; A = w / h;
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75)); renderer.setSize(w, h, false);
-    const nowTall = aspect < 0.95; camera.aspect = aspect; camera.fov = nowTall ? 72 : 55; camera.updateProjectionMatrix();
-    const [pw, ph] = nowTall ? [5, 5.6] : [8, 4.4]; const cy = nowTall ? 3.25 : 3.05;
+    const nowTall = A < 1; camera.aspect = A; camera.fov = nowTall ? 58 : 40; camera.updateProjectionMatrix(); T = Math.tan((camera.fov * Math.PI) / 360);
+    const [pw, ph] = nowTall ? [5, 5.6] : [6.6, 3.63]; const [px, py] = nowTall ? [0, 5.5] : [1.75, 3.15];
+    D = nowTall ? 5.7 / 2 / (T * A) - 2.5 : Math.max(13.4 / 2 / (T * A), 7.6 / 2 / T) - 2.5;
     if (nowTall !== tall) {
       tall = nowTall;
       STOPS.forEach((stop) => {
-        if (stop.panel) { stop.panel.material.map.dispose(); stop.group.remove(stop.panel, stop.frame); }
-        stop.panel = at(new Mesh(new PlaneGeometry(pw, ph), new MeshBasicMaterial({ map: panelMap(stop, tall, images[stop.id]), fog: false })), 0, cy, 0.17);
-        stop.frame = at(box(pw + 0.24, ph + 0.24, 0.3, solid(C.ink)), 0, cy, 0); stop.group.add(stop.panel, stop.frame);
-        if (stop.stand) { stop.stand.position.set(tall ? 0 : 1.75, 0, 1.15); stop.stand.scale.setScalar(tall ? 0.82 : 0.86); }
+        if (stop.board) { stop.face.material.map.dispose(); stop.group.remove(stop.board); }
+        stop.face = at(new Mesh(new PlaneGeometry(pw, ph), new MeshBasicMaterial({ map: panelMap(stop, tall, images[stop.id]) })), px, py, 0.13);
+        stop.board = new Group(); const post = solid('#5c3422');
+        stop.board.add(stop.face, at(box(pw + 0.2, ph + 0.2, 0.22, post), px, py, 0), ...[-1, 1].map((s) => at(box(0.2, py, 0.2, post), px + s * pw * 0.36, py / 2 - 0.1, -0.05)));
+        stop.group.add(stop.board);
       });
+      armStand.position.set(tall ? 1.1 : px + 1.7, 0, 1); armStand.scale.setScalar(tall ? 0.95 : 0.98);
+      const lift = tall ? 2.6 : 0.7; crate.scale.y = lift; crate.position.y = lift / 2; arm.position.y = lift;
     }
-    const t = Math.tan((camera.fov * Math.PI) / 360);
-    const d = Math.min(WALL * 2 - 0.8, Math.max((pw * (nowTall ? 1.12 : 1.3)) / 2 / (t * aspect), (ph * (nowTall ? 1.36 : 1.72)) / 2 / t));
-    pose = STOPS.map((s) => ({ x: s.side * (WALL - d), y: cy - 0.15, z: s.z, yaw: -s.side * Math.PI / 2 }));
   }
 
-  const door = { x: 0, y: 2.3, z: 6, yaw: 0 }; const end = { x: 0, y: 2.6, z: -130.4, yaw: 0 };
-  function walk(a, b, t) {
-    const out = 1 - smooth(0, 0.42, t); const into = smooth(0.58, 1, t); const go = smooth(0, 1, t);
-    camera.position.set(a.x * out + b.x * into, 2.3 + (a.y - 2.3) * out + (b.y - 2.3) * into + Math.sin(t * Math.PI * 6) * 0.035 * Math.sin(t * Math.PI), a.z + (b.z - a.z) * go);
-    camera.rotation.set(0, a.yaw * out + b.yaw * into, 0);
-  }
-
-  let shown = null; let wasRoom = null;
-  const tint = new Color();
-  function place(s) {
-    hero.style.transform = `translateX(${-smooth(0.04, HERO, s) * 101}%)`;
-    hero.style.visibility = s >= HERO ? 'hidden' : 'visible';
-    let active = null;
-    if (s <= HERO) { walk({ ...door, z: 11 }, { ...door, z: 11 }, 0); camera.position.z = 11 - s * 5; } else if (s >= EXIT) walk(pose.at(-1), end, (s - EXIT) / (SCREENS - EXIT));
-    else {
+  const steps = [...section.querySelectorAll('.step')];
+  const sky = DAY[0][1].map((c) => c.clone());
+  let shown = null; let walked = 0;
+  function place(s, time) {
+    // Where the robot and the camera are
+    const stopAt = (i) => (i < 0 ? { robot: 0, cam: tall ? 0 : -2.7 } : { robot: STOPS[i].x - (tall ? 0.2 : 3.75), cam: STOPS[i].x });
+    let from = -1; let go = 0; let active = null;
+    if (s >= EXIT) { from = STOPS.length - 1; go = smooth(EXIT, SCREENS, s); } else if (s > BUILT) {
       const i = timeline.findIndex((k) => s <= k.leave); const k = timeline[i];
-      if (s < k.arrive) { walk(i ? pose[i - 1] : door, pose[i], (s - k.start) / (k.arrive - k.start)); if (s > k.arrive - 0.12) active = STOPS[i]; } else {
-        const drift = ((s - k.arrive) / HOLD - 0.5) * 2; walk(pose[i], pose[i], 1); camera.position.set(pose[i].x, pose[i].y, pose[i].z);
-        camera.rotation.y = pose[i].yaw; camera.position.x -= STOPS[i].side * 0.1 * (1 - drift * drift) * -1; active = STOPS[i];
-      }
+      from = i - 1; go = smooth(k.start, k.arrive, s); if (s > k.arrive - 0.15) active = STOPS[i];
     }
-    const z = camera.position.z; const room = z > -37 ? 0 : z > -93 ? 1 : 2;
-    tint.set(ROOMS[room].fog); scene.fog.color.lerp(tint, 0.12); scene.background.copy(scene.fog.color);
-    lamp.position.set(camera.position.x * 0.5, 5, z - 3);
-    twists.forEach((turn) => turn(z));
+    const a = stopAt(from); const b = s >= EXIT ? { robot: END + 5, cam: END - 3 } : stopAt(from + 1);
+    const robot = mix(a.robot, b.robot, go); const cam = mix(a.cam, b.cam, go); const mid = s > BUILT ? Math.sin(go * Math.PI) : 0;
+    const building = 1 - smooth(BUILT - 0.1, BUILT + 0.7, s);
+    const orbit = building * mix(tall ? 0.45 : 0.26, -0.3, smooth(HERO * 0.5, BUILT, s)) + mid * 0.42;
+    const near = tall ? 4.3 / 2 / (T * A) : Math.max(6.4, 11.4 / 2 / (T * A));
+    const dist = mix(D, near, building) - mid * (tall ? 1.2 : 2.2);
+    const focus = mix(cam, robot + (tall ? 0 : 1), mid * 0.6);
+    camera.position.set(focus + Math.sin(orbit) * dist, mix(tall ? 3.9 : 2.75, tall ? 4.5 : 2.3, building) - mid * (tall ? 0.6 : 0.9), Math.cos(orbit) * dist);
+    camera.rotation.set(0, orbit, 0);
+
+    walked = robot * 2.1; dog.position.x = robot; dogShadow.position.x = robot;
+    dog.userData.build(s, time, tall ? 0.55 : 0.85); dog.userData.move(walked, clamp(mid * 3)); dogShadow.material.opacity = smooth(HERO, BUILT - STEP, s);
+
+    // Time of day
+    let i = DAY.findIndex(([x]) => x > cam); if (i < 1) i = cam < 1 ? 1 : DAY.length - 1;
+    const [[x0, c0], [x1, c1]] = [DAY[i - 1], DAY[i]]; const t = clamp((cam - x0) / (x1 - x0));
+    sky.forEach((c, n) => c.lerpColors(c0[n], c1[n], t));
+    scene.background.copy(sky[0]); [paint.far, paint.mid, paint.near, paint.ground, paint.sun].forEach((p, n) => p.color.copy(sky[n + 1]));
+    const day = cam < 90 ? cam / 80 : (cam - END) / 80 - 0.05;
+    sun.position.set(camera.position.x + (tall ? 4 : 15) - Math.sin(orbit) * 60, (tall ? 7.5 : 16) - day * 16, -52);
+    const night = smooth(74, 84, cam) * (1 - smooth(92, 97, cam)); stars.material.opacity = night * 0.9; galaxy.material.opacity = night;
+    galaxy.position.set(camera.position.x + (tall ? 0 : -5), tall ? 24 : 14, -49); galaxy.rotation.set(0.75, 0.25, time * 0.05);
+    sunlight.position.set(camera.position.x - 4, 9, 8); sunlight.target.position.set(camera.position.x, 1, 0);
+
+    // Words
+    hero.style.transform = `translateY(${-smooth(0.08, HERO, s) * 60}%)`; hero.style.opacity = 1 - smooth(0.15, HERO * 0.85, s); hero.style.visibility = s >= HERO * 0.85 ? 'hidden' : 'visible';
+    steps.forEach((el, n) => {
+      const start = HERO + n * STEP; const last = n === STEPS - 1;
+      const seen = smooth(start - 0.08, start + 0.14, s) * (1 - smooth(start + STEP - (last ? 0 : 0.18), start + STEP + (last ? 0.25 : 0), s));
+      el.style.opacity = seen; el.style.visibility = seen < 0.02 ? 'hidden' : 'visible'; el.style.transform = `translateY(${(1 - smooth(start - 0.08, start + 0.2, s)) * 30}px)`;
+    });
     if (active !== shown) {
       shown = active; ui.open.hidden = !active; view.style.cursor = active ? 'pointer' : '';
       if (active) { ui.open.href = `#${active.id === 'arm' ? 'arm-tile' : active.id}`; ui.open.textContent = active.id === 'arm' ? 'Try the robot arm' : `Open ${active.title}`; }
     }
-    const label = s < HERO * 0.6 ? null : room;
-    if (label !== wasRoom) { wasRoom = label; ui.room.textContent = label === null ? '' : `Room ${room + 1}: ${ROOMS[room].name}`; }
     ui.bar.style.transform = `scaleX(${clamp(s / SCREENS)})`;
-    ui.fade.style.opacity = smooth(SCREENS - 0.55, SCREENS - 0.05, s);
+    ui.fade.style.opacity = smooth(SCREENS - 0.4, SCREENS - 0.02, s);
   }
 
   view.addEventListener('click', () => { if (shown) ui.open.click(); });
@@ -317,14 +312,12 @@ export async function startTour({ section, view, hero, ui }) {
   function frame(ms) {
     if (!running) return;
     const goal = wanted(); now += (goal - now) * 0.1; if (Math.abs(goal - now) < 0.0005) now = goal;
-    place(now);
-    const t = ms / 1000;
-    movers.dog(now * 9 + t * 0.6); movers.arm(now * 5 + t * 0.8);
-    galaxy.rotation.y = t * 0.12; dust.position.y = Math.sin(t * 0.25) * 0.25; dust.position.x = Math.sin(t * 0.17) * 0.2;
+    place(now, ms / 1000);
+    arm.userData.move(now * 5 + ms / 1250);
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }
-  layout(); place(now);
-  new ResizeObserver(() => { layout(); }).observe(view);
-  new IntersectionObserver(([e]) => { const on = e.isIntersecting; if (on && !running) { running = true; now = Math.abs(wanted() - now) > 2 ? wanted() : now; requestAnimationFrame(frame); } if (!on) running = false; }).observe(section);
+  layout(); place(now, 0);
+  new ResizeObserver(layout).observe(view);
+  new IntersectionObserver(([e]) => { const on = e.isIntersecting; if (on && !running) { running = true; if (Math.abs(wanted() - now) > 2) now = wanted(); requestAnimationFrame(frame); } if (!on) running = false; }).observe(section);
 }

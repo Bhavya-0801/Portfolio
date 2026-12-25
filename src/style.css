@@ -29,7 +29,7 @@ h2 { font-size: clamp(2rem, 3.2vw, 3rem); }
 .button:hover { background: var(--ink); }
 .button:disabled { opacity: .6; cursor: progress; }
 
-/* Gallery: the section is many screens tall, the stage stays put while scrolling walks the camera */
+/* Scrolling story: the section is many screens tall, the stage stays put while scrolling plays the scene */
 .tour { position: relative; background: var(--cream); }
 .stage { position: relative; min-height: 100svh; overflow: hidden; }
 .tour.live { height: calc(var(--screens) * 100vh); }
@@ -37,7 +37,16 @@ h2 { font-size: clamp(2rem, 3.2vw, 3rem); }
 #view, .tour-ui, .fade { display: none; }
 .live #view { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); min-height: 100svh; padding: 6.5rem clamp(1.25rem, 5vw, 6rem) 3rem; background: var(--cream); }
-.live .hero { position: absolute; inset: 0; will-change: transform; border-right: 14px solid var(--terracotta); }
+.live .hero { position: absolute; inset: 0; background: none; pointer-events: none; will-change: transform; }
+.live .hero a { pointer-events: auto; }
+.live .hero img { display: none; }
+.live .hero { align-content: center; padding-bottom: 9rem; }
+.steps { display: none; }
+.live .steps { display: block; }
+.step { position: absolute; z-index: 1; left: clamp(1.25rem, 5vw, 6rem); top: 50%; width: min(30rem, 40%); margin-top: -8rem; visibility: hidden; pointer-events: none; }
+.step h2 { font-size: clamp(2.25rem, 4.4vw, 4.25rem); }
+.step p { margin-top: 1rem; font-size: clamp(1.25rem, 1.7vw, 1.5rem); color: var(--quiet); }
+.step .button { margin-top: 1.5rem; pointer-events: auto; }
 .hero img { width: 100%; border-radius: var(--round); }
 .hero-text > p { max-width: 38rem; margin-top: 1.75rem; font-size: clamp(1.25rem, 1.7vw, 1.5rem); color: var(--quiet); }
 .hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
@@ -49,9 +58,8 @@ h2 { font-size: clamp(2rem, 3.2vw, 3rem); }
 .bar .brand { padding-inline: 0; font-weight: 800; }
 .bar .brand:hover { background: none; }
 .live .tour-ui { display: grid; position: absolute; inset: auto clamp(1.25rem, 5vw, 6rem) 1.5rem; z-index: 1; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; color: #fff; pointer-events: none; }
-.tour-ui p, .skip-tour { width: fit-content; padding: .55rem 1rem; border-radius: 10px; background: var(--ink); font-weight: 650; font-size: 1.125rem; }
-.tour-ui p, .skip-tour { white-space: nowrap; }
-.tour-ui p:empty { visibility: hidden; }
+.skip-tour { width: fit-content; padding: .55rem 1rem; border-radius: 10px; background: var(--ink); font-weight: 650; font-size: 1.125rem; }
+.skip-tour { white-space: nowrap; }
 .tour-ui a { pointer-events: auto; }
 .tour-ui .button { background: var(--cream); color: var(--ink); grid-column: 2; }
 .tour-ui .button:hover { background: var(--sand); }
@@ -218,7 +226,11 @@ footer { padding-top: 2rem; color: var(--quiet); }
   .live .tour-ui { grid-template-columns: 1fr auto; }
   .tour-ui .button { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
   .skip-tour { grid-column: 2; }
-  .tour-ui p, .skip-tour { font-size: 1rem; }
+  .skip-tour { font-size: 1rem; }
+  .live .hero { align-content: start; padding-bottom: 0; }
+  .live .hero-links { gap: .5rem 1rem; }
+  .step { top: 6rem; right: 1.25rem; width: auto; margin: 0; }
+  .step .button { margin-top: 1rem; }
   .grid, .wide, .about, .contact { grid-template-columns: minmax(0, 1fr); }
   .about { gap: .75rem; }
   .tile .dog { padding: 0 1.5rem 1.5rem; }

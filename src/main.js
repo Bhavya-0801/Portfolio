@@ -136,7 +136,7 @@ function initNav() {
   mark();
 }
 
-// The 3D gallery loads after the page, and only where it can run well.
+// The 3D scrolling story loads after the page, and only where it can run well.
 // Without it the introduction is a normal section and nothing is lost.
 async function initTour() {
   const section = document.querySelector('.tour');
@@ -149,10 +149,10 @@ async function initTour() {
     section.classList.add('live');
     if (jump) scrollBy({ top: document.documentElement.scrollHeight - jump, behavior: 'instant' });
     const get = (id) => document.getElementById(id);
-    await startTour({ section, view: get('view'), hero: section.querySelector('.hero'), ui: { room: get('room'), open: get('open'), bar: get('track'), fade: get('fade') } });
+    await startTour({ section, view: get('view'), hero: section.querySelector('.hero'), ui: { open: get('open'), bar: get('track'), fade: get('fade') } });
   } catch (error) {
     section.classList.remove('live');
-    console.error('Gallery unavailable', error);
+    console.error('Scrolling story unavailable', error);
   }
 }
 
