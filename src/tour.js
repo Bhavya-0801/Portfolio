@@ -5,8 +5,9 @@ import {
   AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, CircleGeometry, Color,
   CylinderGeometry, DirectionalLight, Group, HemisphereLight, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial,
   MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, Points, PointsMaterial, Scene, Shape, ShapeGeometry,
-  SphereGeometry, SRGBColorSpace, WebGLRenderer,
+  AdditiveBlending, PCFSoftShadowMap, ShadowMaterial, SphereGeometry, SRGBColorSpace, WebGLRenderer,
 } from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const C = { terracotta: '#7a3e26', sand: '#dfbfa0', card: '#f1e2d3', cream: '#fcf8f4', ink: '#261a14' };
 
@@ -90,8 +91,8 @@ function panelMap(stop, tall, image) {
         h = area.h * (tall ? 0.72 : 0.5); const sw = image.naturalHeight * (w / h);
         g.drawImage(image, image.naturalWidth * 0.05, 0, sw, image.naturalHeight, x, area.y + (area.h - h) / 2, w, h);
       } else {
-        const inner = area.w - pad * 2; h = (inner * image.naturalHeight) / image.naturalWidth;
-        g.drawImage(image, x, area.y + (area.h - h) / 2, inner, h);
+        const inner = area.w - 60; h = (inner * image.naturalHeight) / image.naturalWidth;
+        g.drawImage(image, area.x + 30, area.y + (area.h - h) / 2, inner, h);
       }
     }
     if (stop.id === 'cosmatrix') drawChart(g, area.x + 60, area.y + (tall ? 90 : 230), area.w - 120);
@@ -112,6 +113,8 @@ function panelMap(stop, tall, image) {
 const solid = (color, more) => new MeshStandardMaterial({ color, roughness: 0.7, ...more });
 const flat = (color) => new MeshBasicMaterial({ color });
 const box = (w, h, d, material) => new Mesh(new BoxGeometry(w, h, d), material);
+// Softened corners for the robots
+const block = (w, h, d, material) => new Mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(w, h, d) * 0.22), material);
 const ball = (r, material) => new Mesh(new SphereGeometry(r, 22, 16), material);
 const at = (mesh, x, y, z) => { mesh.position.set(x, y, z); return mesh; };
 
@@ -123,19 +126,20 @@ function makeDog() {
   const part = (step, home, away, turn, ...meshes) => {
     const g = at(new Group(), ...home); g.add(...meshes); dog.add(g); parts.push({ g, home, away, turn, step }); return g;
   };
-  part(0, [0, 1.55, 0], [0, 0.55, 0], [0.25, 0.5, 0.12], box(2.3, 0.5, 0.95, shell), at(box(2.32, 0.08, 0.6, dark), 0, -0.05, 0));
+  part(0, [0, 1.55, 0], [0, 0.55, 0], [0.25, 0.5, 0.12], block(2.3, 0.5, 0.95, shell), at(block(2.32, 0.08, 0.6, dark), 0, -0.05, 0));
   [[-0.95, 0.52], [0.95, 0.52], [-0.95, -0.52], [0.95, -0.52]].forEach(([x, z], i) => {
     const hip = new Group(); const knee = at(new Group(), 0, -0.72, 0);
-    hip.add(box(0.3, 0.3, 0.26, joint), at(box(0.17, 0.72, 0.17, white), 0, -0.36, 0), knee);
-    knee.add(box(0.25, 0.25, 0.24, joint), at(box(0.15, 0.68, 0.15, white), 0, -0.34, 0), at(ball(0.1, dark), 0, -0.68, 0));
+    hip.add(block(0.3, 0.3, 0.26, joint), at(block(0.17, 0.72, 0.17, white), 0, -0.36, 0), knee);
+    knee.add(block(0.25, 0.25, 0.24, joint), at(block(0.15, 0.68, 0.15, white), 0, -0.34, 0), at(ball(0.1, dark), 0, -0.68, 0));
     part(1 + i * 0.12, [x, 1.42, z], [x * 0.75, -0.3 + (i % 2) * 0.45, z * 1.5], [z * 1.6, 0.4, x * 0.8], hip);
     legs.push({ hip, knee, phase: i === 0 || i === 3 ? 0 : Math.PI });
   });
-  const pins = []; for (let i = 0; i < 6; i += 1) pins.push(at(box(0.05, 0.03, 0.62, joint), -0.25 + i * 0.1, -0.02, 0));
-  part(2, [0, 1.84, 0], [-0.2, 1.4, 0.3], [0.9, 0.6, 0], box(0.66, 0.08, 0.5, dark), at(box(0.3, 0.06, 0.28, white), 0, 0.06, 0), ...pins);
-  part(3, [1.4, 1.78, 0], [0.5, 0.95, 0.2], [0.2, -0.7, 0.3], box(0.55, 0.5, 0.6, shell), at(ball(0.13, dark), 0.27, 0.09, 0), at(ball(0.07, white), 0.33, 0.12, 0),
+  const pins = []; for (let i = 0; i < 6; i += 1) pins.push(at(block(0.05, 0.03, 0.62, joint), -0.25 + i * 0.1, -0.02, 0));
+  part(2, [0, 1.84, 0], [-0.2, 1.4, 0.3], [0.9, 0.6, 0], block(0.66, 0.08, 0.5, dark), at(block(0.3, 0.06, 0.28, white), 0, 0.06, 0), ...pins);
+  const head = part(3, [1.4, 1.78, 0], [0.5, 0.95, 0.2], [0.2, -0.7, 0.3], block(0.55, 0.5, 0.6, shell), at(ball(0.13, dark), 0.27, 0.09, 0), at(ball(0.07, white), 0.33, 0.12, 0),
     at(ball(0.075, joint), 0.27, -0.13, -0.13), at(ball(0.075, joint), 0.27, -0.13, 0.13));
   part(3.25, [-0.8, 1.88, 0], [-0.75, 1.15, 0.2], [0.5, 0, 0.7], new Mesh(new CylinderGeometry(0.17, 0.17, 0.18, 26), joint), at(new Mesh(new CylinderGeometry(0.12, 0.12, 0.05, 26), dark), 0, 0.1, 0));
+  dog.userData.look = (turn, nod) => { head.rotation.y += turn; head.rotation.z += nod; };
   dog.userData.build = (s, time, spread) => parts.forEach(({ g, home, away, turn, step }, i) => {
     const start = HERO + step * STEP - 0.25; const loose = 1 - smooth(start, start + 0.6, s);
     const bob = Math.sin(time * 0.9 + i * 1.7) * 0.07 * loose;
@@ -158,11 +162,11 @@ function makeArm() {
   const joints = []; let parent = at(new Group(), 0, 0.45, 0); arm.add(parent);
   [[1.25, 0.3], [1.05, 0.25], [0.5, 0.2]].forEach(([len, w]) => {
     const joint = new Group();
-    joint.add(box(w * 1.7, w * 1.35, w * 1.8, hot), at(box(w, len, w, white), 0, len / 2, 0));
+    joint.add(block(w * 1.7, w * 1.35, w * 1.8, hot), at(block(w, len, w, white), 0, len / 2, 0));
     parent.add(joint); joints.push(joint);
     parent = at(new Group(), 0, len, 0); joint.add(parent);
   });
-  [-1, 1].forEach((s) => { const jaw = at(box(0.09, 0.4, 0.14, dark), s * 0.15, 0.18, 0); jaw.rotation.z = -s * 0.25; parent.add(jaw); });
+  [-1, 1].forEach((s) => { const jaw = at(block(0.09, 0.4, 0.14, dark), s * 0.15, 0.18, 0); jaw.rotation.z = -s * 0.25; parent.add(jaw); });
   arm.userData.move = (t) => {
     arm.rotation.y = Math.sin(t * 0.35) * 0.5;
     joints[0].rotation.z = 0.35 + Math.sin(t * 0.5) * 0.25; joints[1].rotation.z = -0.95 + Math.sin(t * 0.7 + 1) * 0.35; joints[2].rotation.z = -0.55 + Math.sin(t * 0.9) * 0.4;
@@ -230,17 +234,32 @@ export async function startTour({ section, view, hero, ui }) {
   const shadow = (r, squash) => { const b = new Mesh(new CircleGeometry(r, 32), new MeshBasicMaterial({ map: shade, transparent: true, depthWrite: false })); b.rotation.x = -Math.PI / 2; b.scale.y = squash; return b; };
   const dog = makeDog(); const dogShadow = shadow(2.1, 0.5); scene.add(dog, at(dogShadow, 0, 0.13, 0));
 
+  // Headlight, for the night stretch
+  const glow = canvas(256, 128, (g) => {
+    const f = g.createLinearGradient(0, 0, 256, 0); f.addColorStop(0, 'rgb(255 226 180 / .95)'); f.addColorStop(1, 'rgb(255 226 180 / 0)');
+    g.fillStyle = f; g.filter = 'blur(3px)'; g.beginPath(); g.moveTo(2, 40); g.lineTo(256, 4); g.lineTo(256, 126); g.lineTo(2, 54); g.fill();
+  });
+  const beam = new Mesh(new PlaneGeometry(5.2, 2.6), new MeshBasicMaterial({ map: glow, transparent: true, depthWrite: false, blending: AdditiveBlending, opacity: 0 })); scene.add(beam);
+  // Real shadows from the robots
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFSoftShadowMap; sunlight.castShadow = true;
+  sunlight.shadow.mapSize.set(1024, 1024); sunlight.shadow.radius = 5; sunlight.shadow.bias = -0.0006; sunlight.shadow.normalBias = 0.03;
+  Object.assign(sunlight.shadow.camera, { left: -11, right: 11, top: 9, bottom: -7, near: 1, far: 30 });
+  const floor = new Mesh(new PlaneGeometry(320, 24), new ShadowMaterial({ color: '#3a1c0f', opacity: 0.22 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(at(floor, 50, -0.08, 0));
+
   const arm = makeArm(); const armStand = new Group(); 
   const crate = box(2.1, 1, 1.5, solid(C.card)); armStand.add(arm, crate, at(shadow(1.9, 0.6), 0, 0.02, 0));
+  [dog, arm].forEach((bot) => bot.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } })); crate.receiveShadow = true; sleepers.receiveShadow = true;
   STOPS.forEach((stop) => { stop.group = at(new Group(), stop.x, 0, -2.6); scene.add(stop.group); if (stop.model) stop.group.add(armStand); });
 
-  let tall = null; let D = 9; let T = 0.36; let A = 1.6;
+  let tall = null; let rise = 0; let D = 9; let T = 0.36; let A = 1.6;
   function layout() {
     const w = view.clientWidth; const h = view.clientHeight; A = w / h;
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75)); renderer.setSize(w, h, false);
     const nowTall = A < 1; camera.aspect = A; camera.fov = nowTall ? 58 : 40; camera.updateProjectionMatrix(); T = Math.tan((camera.fov * Math.PI) / 360);
     const [pw, ph] = nowTall ? [5, 5.6] : [6.6, 3.63]; const [px, py] = nowTall ? [0, 5.5] : [1.75, 3.15];
-    D = nowTall ? 5.7 / 2 / (T * A) - 2.5 : Math.max(13.4 / 2 / (T * A), 7.6 / 2 / T) - 2.5;
+    // Fit the board and robot below the menu, whatever the shape of the screen
+    const free = 1 - Math.min(0.3, 96 / h); const need = (nowTall ? 9.9 : 6.3) / free;
+    D = Math.max((nowTall ? 5.7 : 13.4) / 2 / (T * A), need / 2 / T) - 2.5; rise = (need * (1 - free)) / 2;
     if (nowTall !== tall) {
       tall = nowTall;
       STOPS.forEach((stop) => {
@@ -270,14 +289,17 @@ export async function startTour({ section, view, hero, ui }) {
     const robot = mix(a.robot, b.robot, go); const cam = mix(a.cam, b.cam, go); const mid = s > BUILT ? Math.sin(go * Math.PI) : 0;
     const building = 1 - smooth(BUILT - 0.1, BUILT + 0.7, s);
     const orbit = building * mix(tall ? 0.45 : 0.26, -0.3, smooth(HERO * 0.5, BUILT, s)) + mid * 0.42;
-    const near = tall ? 4.3 / 2 / (T * A) : Math.max(6.4, 11.4 / 2 / (T * A));
+    const near = tall ? Math.max(8.6, 4.5 / 2 / (T * A)) : Math.max(6.4, 11.4 / 2 / (T * A));
     const dist = mix(D, near, building) - mid * (tall ? 1.2 : 2.2);
     const focus = mix(cam, robot + (tall ? 0 : 1), mid * 0.6);
-    camera.position.set(focus + Math.sin(orbit) * dist, mix(tall ? 3.9 : 2.75, tall ? 4.5 : 2.3, building) - mid * (tall ? 0.6 : 0.9), Math.cos(orbit) * dist);
+    camera.position.set(focus + Math.sin(orbit) * dist, mix((tall ? 3.55 : 2.35) + rise, tall ? 4.6 : 2.3, building) - mid * (tall ? 0.6 : 0.9), Math.cos(orbit) * dist);
     camera.rotation.set(0, orbit, 0);
 
     walked = robot * 2.1; dog.position.x = robot; dogShadow.position.x = robot;
-    dog.userData.build(s, time, tall ? 0.55 : 0.85); dog.userData.move(walked, clamp(mid * 3)); dogShadow.material.opacity = smooth(HERO, BUILT - STEP, s);
+    dog.userData.build(s, time, tall ? 0.55 : 0.85); dog.userData.move(walked, clamp(mid * 3)); dogShadow.material.opacity = smooth(HERO, BUILT - STEP, s) * 0.7;
+    // At each stop it turns to look at the board
+    const rest = active ? smooth(0, 1, (s - timeline[STOPS.indexOf(active)].arrive + 0.15) / 0.3) * (1 - mid) : 0;
+    dog.userData.look(rest * (tall ? 0.7 : 0.45) + Math.sin(time * 0.8) * 0.05 * rest, rest * 0.22 + Math.sin(time * 1.3) * 0.03 * rest);
 
     // Time of day
     let i = DAY.findIndex(([x]) => x > cam); if (i < 1) i = cam < 1 ? 1 : DAY.length - 1;
@@ -287,6 +309,7 @@ export async function startTour({ section, view, hero, ui }) {
     const day = cam < 90 ? cam / 80 : (cam - END) / 80 - 0.05;
     sun.position.set(camera.position.x + (tall ? 4 : 15) - Math.sin(orbit) * 60, (tall ? 7.5 : 16) - day * 16, -52);
     const night = smooth(74, 84, cam) * (1 - smooth(92, 97, cam)); stars.material.opacity = night * 0.9; galaxy.material.opacity = night;
+    beam.position.set(robot + 1.75 + 2.6, 1.35, 0); beam.material.opacity = night * 0.55;
     galaxy.position.set(camera.position.x + (tall ? 0 : -5), tall ? 24 : 14, -49); galaxy.rotation.set(0.75, 0.25, time * 0.05);
     sunlight.position.set(camera.position.x - 4, 9, 8); sunlight.target.position.set(camera.position.x, 1, 0);
 
