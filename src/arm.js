@@ -1,4 +1,4 @@
-// The robot arm in the hero. mapValue, the limits and the smoothing factor are
+// The interactive robot arm. mapValue, the limits and the smoothing factor are
 // the ones in hand_control.py (github.com/Bhavya-0801/Hand-Gesture-Robo-Arm);
 // here the cursor stands in for the hand.
 const LIMITS = [[20, 160], [30, 150], [30, 150], [30, 150]];
@@ -17,10 +17,10 @@ export function initArm() {
   const svg = document.getElementById('arm');
   const group = document.getElementById('links');
   const mark = document.getElementById('mark');
-  const hero = document.querySelector('.hero');
+  const stage = document.querySelector('.arm-tile');
   const sliders = [...document.querySelectorAll('#servos input')];
   const outputs = [...document.querySelectorAll('#servos output')];
-  if (!svg || !group || !hero) return;
+  if (!svg || !group || !stage) return;
 
   const make = (tag, cls) => {
     const el = document.createElementNS(SVG, tag);
@@ -103,11 +103,11 @@ export function initArm() {
   }
   const wake = () => { if (!frame) frame = requestAnimationFrame(step); };
 
-  hero.addEventListener('pointermove', (e) => {
+  stage.addEventListener('pointermove', (e) => {
     if (e.target.closest('.servos')) return;
     if (e.pointerType === 'touch' && !e.target.closest('#arm')) return;
     if (sliders.includes(document.activeElement)) document.activeElement.blur();
-    const box = (e.pointerType === 'touch' ? svg : hero).getBoundingClientRect();
+    const box = (e.pointerType === 'touch' ? svg : stage).getBoundingClientRect();
     const rig = svg.getBoundingClientRect();
     const x = (e.clientX - box.left) / box.width;
     const y = (e.clientY - box.top) / box.height;

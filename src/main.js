@@ -69,6 +69,76 @@ function initForm() {
   });
 }
 
+function initFilters() {
+  const buttons = [...document.querySelectorAll('.filters button')];
+  const items = [...document.querySelectorAll('#work [data-kind]')];
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    const kind = button.dataset.filter;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+    items.forEach((el) => { el.hidden = kind !== 'all' && !el.dataset.kind.split(' ').includes(kind); });
+  }));
+}
+
+// Each project has its own address (#sajag, #offerline), so a project can be
+// linked to directly and the browser's Back button closes it.
+function initSheets() {
+  const sheets = [...document.querySelectorAll('.sheet')];
+  const slug = (sheet) => sheet.id.replace('sheet-', '');
+  let openedHere = false;
+
+  const close = () => {
+    if (openedHere) history.back();
+    else { history.replaceState(null, '', '#work'); sync(); }
+    openedHere = false;
+  };
+
+  function sync() {
+    const wanted = sheets.find((s) => `#${slug(s)}` === location.hash);
+    sheets.forEach((s) => { if (s !== wanted && s.open) s.close(); });
+    if (wanted && !wanted.open) { wanted.showModal(); wanted.scrollTop = 0; }
+  }
+
+  sheets.forEach((sheet, i) => {
+    const next = sheets[(i + 1) % sheets.length];
+    const bar = document.createElement('div');
+    bar.className = 'sheet-bar';
+    const [shut, forward] = ['Close', `Next: ${next.querySelector('h2').textContent}`].map((label) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      bar.append(b);
+      return b;
+    });
+    sheet.prepend(bar);
+    shut.addEventListener('click', close);
+    forward.addEventListener('click', () => { history.replaceState(null, '', `#${slug(next)}`); sync(); });
+    sheet.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+    sheet.addEventListener('click', (e) => { if (e.target === sheet) close(); });
+  });
+
+  document.querySelectorAll('a.tile').forEach((tile) => tile.addEventListener('click', () => { openedHere = true; }));
+  addEventListener('hashchange', sync);
+  addEventListener('popstate', sync);
+  sync();
+}
+
+function initNav() {
+  const links = [...document.querySelectorAll('.panel nav a')];
+  const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
+  const mark = () => {
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    let current = 0;
+    sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.45) current = i; });
+    if (atEnd) current = links.length - 1;
+    links.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+}
+
 initArm();
 initCopy();
 initForm();
+initFilters();
+initSheets();
+initNav();
