@@ -1,31 +1,31 @@
-/* Teal, coral and ink on white. Change a colour here and it changes everywhere. */
+/* Burgundy, sand and cream, from the original portfolio. Change a colour here and it changes everywhere. */
 @font-face { font-family: Schibsted; src: url(./fonts/schibsted-grotesk.woff2) format('woff2'); font-weight: 400 900; font-display: swap; }
 :root {
   color-scheme: light;
-  --ink: #13202c;
-  --teal: #0b7285;
-  --coral: #ff7a66;
-  --aqua: #cdeaee;
-  --mist: #eef4f5;
-  --line: #d3dee1;
-  --quiet: #51626e;
+  --ink: #201a18;
+  --burgundy: #722f37;
+  --sand: #e8dcc6;
+  --card: #efe4d6;
+  --cream: #faf7f2;
+  --line: #e5dacb;
+  --quiet: #49413b;
   --round: 18px;
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--mist); color: var(--ink); font: 400 1.0625rem/1.55 Schibsted, system-ui, sans-serif; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 400 1.0625rem/1.55 Schibsted, system-ui, sans-serif; }
 body:has(dialog[open]) { overflow: hidden; }
 h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
 img, svg { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: .2em; }
-:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
 h1, h2, h3 { font-weight: 700; letter-spacing: -.025em; line-height: 1.1; text-wrap: balance; }
 h1 { font-size: clamp(2.25rem, 4.3vw, 3.75rem); max-width: 14em; }
 h2 { font-size: clamp(1.625rem, 2.4vw, 2.125rem); }
 .skip { position: absolute; left: 1rem; top: -5rem; z-index: 9; background: var(--ink); color: #fff; padding: .75rem 1rem; }
 .skip:focus { top: 1rem; }
-.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .5rem 1.375rem; border: 0; border-radius: 10px; background: var(--teal); color: #fff; font: 600 1.0625rem/1.2 Schibsted, sans-serif; text-decoration: none; cursor: pointer; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .5rem 1.375rem; border: 0; border-radius: 10px; background: var(--burgundy); color: #fff; font: 600 1.0625rem/1.2 Schibsted, sans-serif; text-decoration: none; cursor: pointer; }
 .button:hover { background: var(--ink); }
 .button:disabled { opacity: .6; cursor: progress; }
 
@@ -37,8 +37,8 @@ h2 { font-size: clamp(1.625rem, 2.4vw, 2.125rem); }
 .who p:last-child { color: var(--quiet); line-height: 1.4; }
 .panel nav { display: grid; }
 .panel nav a { padding: .55rem .9rem; margin-inline: -.9rem; border-radius: 10px; font-weight: 600; text-decoration: none; }
-.panel nav a:hover { background: var(--mist); }
-.panel nav a[aria-current=true] { background: var(--aqua); }
+.panel nav a:hover { background: var(--cream); }
+.panel nav a[aria-current=true] { background: var(--card); }
 .reach { margin-top: auto; display: grid; gap: .5rem; }
 .reach p { display: flex; gap: 1.5rem; }
 .reach p a { padding-block: .6rem; font-weight: 600; }
@@ -62,12 +62,12 @@ section { scroll-margin-top: 2rem; }
 .fact { font-weight: 600; }
 .more { display: inline-block; margin-top: 1rem; padding-block: .2rem; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
 a.tile:hover .more, a.more:hover { text-decoration-thickness: 3px; }
-.teal { background: var(--teal); color: #fff; }
-.aqua { background: var(--aqua); }
+.burgundy { background: var(--burgundy); color: #fff; }
+.card { background: var(--card); }
 .ink { background: var(--ink); color: #fff; }
 .white { background: #fff; }
-.mist { background: var(--mist); }
-.coral { background: var(--coral); }
+.cream { background: var(--cream); }
+.sand { background: var(--sand); }
 .tile.shot img { width: calc(100% - 1.75rem); max-width: none; margin: auto 0 0 1.75rem; aspect-ratio: 16 / 9.5; object-fit: cover; object-position: 0 0; border-radius: 10px 0 0 0; transition: transform .25s ease-out; }
 .tile.ink img { object-position: 14% 50%; }
 a.tile.shot:hover img { transform: translateY(-8px); }
@@ -75,28 +75,28 @@ a.tile.shot:hover img { transform: translateY(-8px); }
 .tile .dog { width: 100%; aspect-ratio: 450 / 300; padding: 1.5rem 1.5rem 1.5rem 0; }
 [hidden] { display: none !important; }
 
-.d-far { fill: none; stroke: #0a5463; stroke-width: 20; stroke-linejoin: round; stroke-linecap: round; }
+.d-far { fill: none; stroke: #551d24; stroke-width: 20; stroke-linejoin: round; stroke-linecap: round; }
 .d-near { fill: none; stroke: #fff; stroke-width: 20; stroke-linejoin: round; stroke-linecap: round; }
-.d-body { fill: var(--ink); } .d-pale { fill: #fff; } .d-hot { fill: var(--coral); }
+.d-body { fill: var(--ink); } .d-pale { fill: #fff; } .d-hot { fill: var(--sand); }
 .d-line { fill: none; stroke: #fff; stroke-width: 2; }
 .d-tags { fill: #fff; font-size: 22px; font-weight: 600; }
 
 .curve { width: 100%; }
 .curve text { fill: var(--quiet); font-size: 19px; }
 .curve .big { font-size: 26px; font-weight: 700; fill: var(--ink); }
-.curve .y { fill: #c2402c; }
+.curve .y { fill: var(--quiet); }
 .curve .grid { display: inline; stroke: var(--line); stroke-width: 1.5; }
-.curve .gap { fill: var(--aqua); }
-.curve .bar { fill: none; stroke: var(--coral); stroke-width: 6; }
-.curve .err { stroke: var(--teal); stroke-width: 2; }
-.curve circle { fill: var(--teal); }
+.curve .gap { fill: var(--card); }
+.curve .bar { fill: none; stroke: #b7a89a; stroke-width: 6; }
+.curve .err { stroke: var(--burgundy); stroke-width: 2; }
+.curve circle { fill: var(--burgundy); }
 
 #arm { width: 100%; max-height: 27rem; padding: 1rem; touch-action: pan-y; }
-.shadow { fill: #ec6551; } .plinth { fill: var(--ink); } .plate { fill: #2b4152; }
+.shadow { fill: #c8bcaf; } .plinth { fill: var(--ink); } .plate { fill: #49413b; }
 .mark { stroke: #fff; stroke-width: 7; stroke-linecap: round; }
 #links .edge { stroke: var(--ink); stroke-linecap: round; }
 #links .stick { stroke: #fff; stroke-linecap: round; }
-#links .motor { fill: var(--teal); stroke: var(--ink); stroke-width: 4; }
+#links .motor { fill: var(--burgundy); stroke: var(--ink); stroke-width: 4; }
 #links .hub { fill: #fff; stroke: var(--ink); stroke-width: 4; }
 #links .claw { fill: none; stroke: var(--ink); stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
 .servos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem 1.5rem; margin-top: 1.25rem; }
@@ -104,13 +104,15 @@ a.tile.shot:hover img { transform: translateY(-8px); }
 .servos output { font-variant-numeric: tabular-nums; }
 .servos input { grid-column: 1 / -1; width: 100%; height: 2.25rem; margin: 0; accent-color: var(--ink); cursor: grab; }
 .arm-tile :focus-visible { outline-color: var(--ink); }
+.contact :focus-visible, .button:focus-visible, .burgundy:focus-visible, .ink:focus-visible { outline-color: var(--sand); }
+.panel .button:focus-visible, .sheet .button:focus-visible, a.tile:focus-visible { outline-color: var(--ink); }
 .touch { display: none; }
 @media (hover: none) { .touch { display: inline; } .mouse { display: none; } }
 
 .builds { margin-top: 1.25rem; border-radius: var(--round); background: #fff; overflow: hidden; }
 .builds li + li { border-top: 1px solid var(--line); }
 .builds a { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) auto; gap: .2rem 1.5rem; align-items: baseline; padding: 1.1rem 1.75rem; text-decoration: none; }
-.builds a:hover { background: var(--aqua); }
+.builds a:hover { background: var(--card); }
 .builds a:focus-visible { outline-offset: -3px; }
 .builds h3 { font-size: 1.1875rem; letter-spacing: -.01em; }
 .builds p, .builds span { color: var(--quiet); line-height: 1.4; }
@@ -123,18 +125,18 @@ dl { margin-top: 1.5rem; }
 dl div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding-block: .75rem; border-top: 1px solid var(--line); }
 dt { font-weight: 700; }
 
-.contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; margin-top: clamp(3.5rem, 7vw, 6rem); padding: clamp(1.5rem, 3.5vw, 3rem); border-radius: var(--round); background: var(--teal); color: #fff; }
+.contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; margin-top: clamp(3.5rem, 7vw, 6rem); padding: clamp(1.5rem, 3.5vw, 3rem); border-radius: var(--round); background: var(--burgundy); color: #fff; }
 .contact h2 + p { margin-block: .75rem 1.5rem; }
 .mail { font-weight: 700; font-size: 1.1875rem; overflow-wrap: anywhere; }
 .plain { min-height: 2.75rem; margin-top: 1rem; padding: .4rem 1.1rem; border: 1px solid #fff; border-radius: 10px; background: none; color: #fff; font: 600 1rem/1 Schibsted, sans-serif; cursor: pointer; }
-.plain:hover { background: #fff; color: var(--teal); }
-.contact .button { background: var(--coral); color: var(--ink); }
+.plain:hover { background: #fff; color: var(--burgundy); }
+.contact .button { background: var(--sand); color: var(--ink); }
 .contact .button:hover { background: #fff; }
 .field { margin-bottom: 1rem; }
 .field label { display: block; margin-bottom: .3rem; font-weight: 600; }
 .field :is(input, select, textarea) { width: 100%; min-height: 3rem; padding: .65rem .85rem; border: 2px solid #fff; border-radius: 10px; background: #fff; color: var(--ink); font: 400 1.0625rem/1.4 Schibsted, sans-serif; }
 .field textarea { display: block; resize: vertical; }
-.field [aria-invalid=true] { border-color: var(--coral); }
+.field [aria-invalid=true] { border-color: var(--ink); outline: 3px solid var(--sand); }
 #form-status { margin-top: .75rem; min-height: 1.5em; font-weight: 600; }
 footer { padding-top: 2rem; color: var(--quiet); }
 
@@ -142,7 +144,7 @@ footer { padding-top: 2rem; color: var(--quiet); }
 .sheet { width: min(54rem, 100%); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: #fff; color: var(--ink); overscroll-behavior: contain; }
 .sheet[open] { animation: slide .28s ease-out; }
 @keyframes slide { from { transform: translateX(6rem); opacity: 0; } }
-.sheet::backdrop { background: rgb(19 32 44 / .6); }
+.sheet::backdrop { background: rgb(32 26 24 / .6); }
 .sheet-bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; padding: .6rem clamp(1rem, 4vw, 2.5rem); background: #fff; border-bottom: 1px solid var(--line); }
 .sheet-bar button { min-height: 2.75rem; padding: .4rem 0; border: 0; background: none; color: var(--ink); font: 600 1rem/1 Schibsted, sans-serif; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
 .art { padding: clamp(1.25rem, 4vw, 2.5rem); }
