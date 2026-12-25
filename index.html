@@ -1,943 +1,221 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bhavya Jindal — Developer &amp; CS Student</title>
-  <meta name="description"
-    content="Portfolio of Bhavya Jindal, a B.Tech Computer Science student at JECRC University, Jaipur — passionate about building impactful solutions with web, AI, and embedded systems.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bhavya Jindal, robots and web apps</title>
+  <meta name="description" content="Bhavya Jindal is a B.Tech Computer Science student at JECRC University, Jaipur, who builds robots, web apps and computer vision projects.">
   <meta name="author" content="Bhavya Jindal">
-  <meta name="theme-color" content="#FAF7F2">
-
-  <!-- Open Graph Metadata -->
-  <meta property="og:title" content="Bhavya Jindal — Developer &amp; CS Student">
-  <meta property="og:description"
-    content="Portfolio of Bhavya Jindal, building web apps, AI tools, and hardware projects.">
+  <meta name="theme-color" content="#FFB60A">
+  <meta property="og:title" content="Bhavya Jindal builds robots and web apps">
+  <meta property="og:description" content="SAJAG, Offerline, Casely, COSMATRIX and more, by a Computer Science student in Jaipur.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="/assets/portrait-hero.png">
-
-  <!-- Editorial &amp; Monospace Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet">
-
+  <meta property="og:url" content="https://bhavya0801.vercel.app/">
+  <meta property="og:image" content="https://bhavya0801.vercel.app/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/src/style.css">
-  <link rel="stylesheet" href="/src/animations.css">
 </head>
-
 <body>
-  <!-- Page loader -->
-  <div id="page-loader" aria-hidden="true">
-    <div class="loader-word">
-      <span style="animation-delay:0s">B</span><span style="animation-delay:0.05s">h</span><span
-        style="animation-delay:0.1s">a</span><span style="animation-delay:0.15s">v</span><span
-        style="animation-delay:0.2s">y</span><span style="animation-delay:0.25s">a</span>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="hero" id="top">
+    <header class="wrap top">
+      <a class="name" href="#top">Bhavya Jindal</a>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>Bhavya Jindal builds robots and web apps.</h1>
+        <p>I study Computer Science at JECRC University in Jaipur. I led the tech on a four-legged railway inspection robot, and I make web tools for students, investigators and hospitals.</p>
+        <a class="button" href="#work">See the work</a>
+      </div>
+
+      <div class="rig">
+        <svg id="arm" viewBox="0 0 700 600" role="img" aria-label="Drawing of a four-servo robot arm that follows your cursor">
+          <ellipse cx="350" cy="560" rx="210" ry="30" class="shadow"/>
+          <path class="plinth" d="M220 560v-34h260v34a130 22 0 0 1-260 0Z"/>
+          <ellipse class="plate" cx="350" cy="526" rx="130" ry="22"/>
+          <line id="mark" class="mark"/>
+          <g id="links"></g>
+        </svg>
+        <form class="servos" id="servos" aria-label="Robot arm angles">
+          <label for="j1">Base <output for="j1">90°</output><input id="j1" type="range" min="20" max="160" value="90"></label>
+          <label for="j2">Shoulder <output for="j2">90°</output><input id="j2" type="range" min="30" max="150" value="90"></label>
+          <label for="j3">Elbow <output for="j3">90°</output><input id="j3" type="range" min="30" max="150" value="90"></label>
+          <label for="j4">Wrist <output for="j4">90°</output><input id="j4" type="range" min="30" max="150" value="90"></label>
+        </form>
+        <p class="rig-note"><span class="mouse">Move your cursor to steer it.</span><span class="touch">Drag across the arm to steer it.</span> It uses the same servo limits and mapping as <a href="https://github.com/Bhavya-0801/Hand-Gesture-Robo-Arm">the code for my hand-tracked arm</a>.</p>
+      </div>
     </div>
-    <div class="loader-bar"></div>
   </div>
 
-  <!-- Accessible Skip Navigation Link -->
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <main id="main">
+    <div id="work">
 
-  <!-- Header -->
-  <header class="site-header" role="banner">
-    <div class="container nav-container">
-      <div class="brand-wrapper">
-        <a href="#hero" class="brand-name" aria-label="Bhavya Jindal Portfolio Home">
-          <span>Bhavya</span><span class="brand-accent">.</span>
-        </a>
-        <span class="brand-role">CS Student &amp; Developer</span>
-      </div>
-
-      <nav id="site-navigation" aria-label="Primary Navigation">
-        <ul class="nav-menu" id="nav-menu">
-          <li><a href="#work" class="nav-link">Work</a></li>
-          <li><a href="#about" class="nav-link">About</a></li>
-          <li><a href="#achievements" class="nav-link">Achievements</a></li>
-          <li><a href="#contact" class="nav-link">Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-cta">
-        <!-- <a href="#contact" class="btn btn-secondary btn-sm">Get in Touch</a> -->
-        <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-expanded="false" aria-controls="nav-menu"
-          aria-label="Toggle navigation menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-    </div>
-    <!-- Scroll Progress Indicator -->
-    <div class="scroll-progress-line" id="scroll-progress-line" aria-hidden="true"></div>
-  </header>
-
-  <!-- Main Content Landmark -->
-  <main id="main-content">
-
-    <!-- ================================================================
-         HERO SECTION
-         ================================================================ -->
-    <section class="hero-section" id="hero" aria-labelledby="hero-heading">
-      <div class="container">
-        <div class="hero-grid">
-
-          <!-- Left Column: Editorial Statement -->
-          <div class="hero-content">
-            <div class="hero-badge-row" data-reveal="fade-up" data-delay="0">
-              <span class="hero-tag">WEB · AI · EMBEDDED SYSTEMS</span>
-              <span class="hero-tag"
-                style="background: var(--color-mocha); color: var(--color-text-main); border-color: var(--color-cosmic);">JAIPUR,
-                IN</span>
+      <section class="band pink sajag" aria-labelledby="sajag">
+        <div class="wrap">
+          <p class="deva" lang="hi" aria-hidden="true">सजग</p>
+          <div class="cols">
+            <div class="text">
+              <h2 id="sajag">SAJAG</h2>
+              <p class="lead">A four-legged robot that inspects railway areas too risky to send a person into.</p>
+              <p>My team built it in 32 hours at JECRC HackQuest for Smart India Hackathon 2026. An operator drives it from a web dashboard, watches the live camera and reads the sensors from a safe distance.</p>
+              <p>I was tech lead of a team of six (Team Zenith). I handled the ESP32, the servo driver, the sensors, the wireless link and the dashboard.</p>
+              <p>SAJAG 2.0 is in progress, with a 3D-printed body.</p>
+              <p class="links"><a href="https://www.linkedin.com/posts/bhavya-jindal-171363367_smartindiahackathon-sih2026-jecrcuniversity-activity-7510322569325993984-re93">Read the hackathon post</a></p>
             </div>
-
-            <h1 class="hero-title" id="hero-heading" data-reveal="fade-up" data-delay="200">
-              Building technology with <em>curiosity</em>, creativity, and real-world impact.
-            </h1>
-
-            <p class="hero-lead" data-reveal="fade-up" data-delay="350">
-              Hi, I'm Bhavya Jindal. A B.Tech Computer Science student at JECRC University, passionate about technology
-              and innovation. I build web apps, AI-powered tools, and hardware projects that solve real problems.
-            </p>
-
-            <div class="hero-actions" data-reveal="fade-up" data-delay="500">
-              <a href="#work" class="btn btn-primary">
-                <span>View My Projects</span>
-                <span class="btn-icon" aria-hidden="true">↓</span>
-              </a>
-              <a href="#about" class="btn btn-secondary">
-                <span>About Me</span>
-                <span class="btn-icon" aria-hidden="true">→</span>
-              </a>
-            </div>
-
-            <!-- Focus highlights strip -->
-            <div class="hero-stats-strip" data-reveal="fade-up" data-delay="650">
-              <div class="stat-item">
-                <span class="stat-number">01</span>
-                <span class="stat-label">Web &amp; Full-Stack Development</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-number">02</span>
-                <span class="stat-label">AI &amp; Computer Vision</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-number">03</span>
-                <span class="stat-label">Hardware &amp; Embedded Systems</span>
-              </div>
+            <div class="figure">
+              <svg class="dog" viewBox="0 0 640 430" role="img" aria-label="Diagram of SAJAG showing its camera, ultrasonic sensor, gas sensor, IMU, ESP32 and eight leg servos">
+                <path class="ground" d="M20 402H620"/>
+                <g class="far"><path d="M232 214 196 300 226 398"/><path d="M432 214 396 300 426 398"/></g>
+                <rect class="body" x="170" y="150" width="310" height="84" rx="10"/>
+                <rect class="head" x="470" y="128" width="72" height="66" rx="8"/>
+                <circle class="lens" cx="522" cy="150" r="12"/>
+                <circle class="ping" cx="512" cy="178" r="7"/><circle class="ping" cx="531" cy="178" r="7"/>
+                <rect class="chip" x="282" y="168" width="78" height="46" rx="4"/>
+                <rect class="chip" x="390" y="176" width="34" height="32" rx="4"/>
+                <circle class="gas" cx="214" cy="150" r="17"/>
+                <g class="near"><path d="M206 224 166 312 200 398"/><path d="M446 224 406 312 440 398"/></g>
+                <g class="joint"><rect x="187" y="205" width="38" height="38" rx="5"/><rect x="149" y="294" width="34" height="34" rx="5"/><rect x="427" y="205" width="38" height="38" rx="5"/><rect x="389" y="294" width="34" height="34" rx="5"/></g>
+                <g class="lead-line"><path d="M214 130V72"/><path d="M321 166V72"/><path d="M407 174V112"/><path d="M522 136V72"/><path d="M542 178H575V232"/><path d="M186 311H262"/></g>
+                <g class="tags"><text x="238" y="58" text-anchor="end">Gas sensor</text><text x="321" y="58" text-anchor="middle">ESP32</text><text x="407" y="102" text-anchor="middle">IMU</text><text x="522" y="58" text-anchor="middle">Camera</text><text x="630" y="258" text-anchor="end">Ultrasonic</text><text x="270" y="318">8 servos</text></g>
+              </svg>
+              <dl class="result">
+                <div><dt>Placed</dt><dd>7th of 100 teams</dd></div>
+                <div><dt>Qualified for</dt><dd>National round</dd></div>
+                <div><dt>Prize</dt><dd>₹2,100</dd></div>
+              </dl>
             </div>
           </div>
+        </div>
+      </section>
 
-          <!-- Right Column: Free-floating bg-removed portrait -->
-          <div class="hero-visual-wrapper" data-reveal="fade-left" data-delay="300">
-            <!-- Typographic watermark behind portrait -->
-            <div class="hero-watermark" aria-hidden="true">BHAVYA</div>
+      <section class="band white offerline" aria-labelledby="offerline">
+        <div class="wrap cols wide-right">
+          <div class="text">
+            <h2 id="offerline">Offerline</h2>
+            <p class="lead">One place for a student to run their whole placement season.</p>
+            <p>Name a company, a role and a deadline. Offerline finds what the job asks for, checks whether you're eligible and plans each week until the date.</p>
+            <p>It also tracks applications, scores your resume against a job description and runs mock interviews you can answer out loud.</p>
+            <p class="made">Built with Next.js, TypeScript, Supabase and Gemini.</p>
+            <p class="links"><a href="https://offerline-app.vercel.app">Open Offerline</a> <a href="https://github.com/Bhavya-0801/offerline">Source code</a></p>
+          </div>
+          <a class="shot bleed" href="https://offerline-app.vercel.app"><img src="/assets/offerline.jpg" width="1379" height="692" alt="Offerline home page, headed Pick your dream job now. Be ready the day it opens." loading="lazy"></a>
+        </div>
+      </section>
 
-            <!-- Free-floating cutout figure -->
-            <div class="portrait-float-wrap">
-              <!-- Decorative rings -->
-              <div class="portrait-ring portrait-ring--1" aria-hidden="true"></div>
-              <div class="portrait-ring portrait-ring--2" aria-hidden="true"></div>
-
-              <img src="/assets/portrait-hero.png" alt="Portrait of Bhavya Jindal, CS student and developer from Jaipur"
-                class="portrait-float-img" width="372" height="700" loading="eager" fetchpriority="high">
+      <section class="band black casely" aria-labelledby="casely">
+        <div class="wrap">
+          <div class="cols split">
+            <div class="text">
+              <h2 id="casely">Casely</h2>
+              <p class="lead">Turns a pile of case files into a timeline, a network of people and a money trail.</p>
+            </div>
+            <div class="text">
+              <p>Investigators upload documents and Casely pulls out the people, accounts, calls and transfers. Every item links back to the sentence it came from. If the quote isn't in the document, the item is thrown away.</p>
+              <p>Files are fingerprinted with SHA-256 and every action goes into a hash-chained log.</p>
+              <p class="made">Built with Next.js, FastAPI, Postgres and the OpenAI API.</p>
+              <p class="links"><a href="https://casely-swart.vercel.app">Open Casely</a> <a href="https://github.com/Bhavya-0801/Casely">Source code</a></p>
             </div>
           </div>
-
+          <figure>
+            <div class="scroller" tabindex="0" role="group" aria-label="Flow of funds chart"><img src="/assets/casely-flow.jpg" width="1600" height="594" alt="Casely's flow of funds chart. ₹18.5 lakh leaves one account and spreads across three others." loading="lazy"></div>
+            <figcaption>The money trail from Casely's sample case, which is fictional.</figcaption>
+          </figure>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ================================================================
-         FEATURED WORK SECTION
-         ================================================================ -->
-    <section class="work-section" id="work" aria-labelledby="work-heading">
-      <div class="container">
-
-        <div class="section-header" data-reveal="fade-up">
-          <span class="section-label">01 / Projects</span>
-          <h2 class="section-title" id="work-heading">Things I've Built</h2>
-          <p class="section-subtitle">
-            A collection of projects spanning web development, artificial intelligence, computer vision, and hardware —
-            built out of genuine curiosity and a drive to create things that work.
-          </p>
-        </div>
-
-        <!-- Filter tabs -->
-        <div class="work-filter-bar" role="tablist" aria-label="Project Categories">
-          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Projects (07)</button>
-          <button class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web &amp; Apps (03)</button>
-          <button class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI &amp; Vision (03)</button>
-          <button class="filter-btn" data-filter="hardware" role="tab" aria-selected="false">Hardware &amp; Robotics
-            (03)</button>
-        </div>
-
-        <!-- Project Articles -->
-        <div class="project-list">
-
-          <!-- Project 01: Aarogya Darpan -->
-          <article class="project-article" data-category="web ai" data-reveal="fade-up">
-            <div class="project-media-col">
-              <div class="project-frame">
-                <span class="project-offset-badge">LATEST PROJECT</span>
-                <img src="/assets/project-vespera.svg" alt="Aarogya Darpan health platform interface"
-                  class="project-schematic" loading="lazy">
-              </div>
-            </div>
-            <div class="project-info-col">
-              <div class="project-header-meta">
-                <span class="project-index">PROJ // 01</span>
-                <span class="project-year">2026 · HEALTH TECH</span>
-              </div>
-              <h3 class="project-heading">Aarogya Darpan</h3>
-              <p class="project-tagline">Health &amp; Wellness Platform</p>
-              <p class="project-desc">
-                A health-focused digital platform built with TypeScript. Designed to make health information and
-                wellness tools more accessible, Aarogya Darpan bridges the gap between technology and everyday health
-                management.
-              </p>
-
-              <div class="project-highlights-box">
-                <div class="highlights-label">What I Learned</div>
-                <div class="highlights-text">
-                  Architecting a full-stack TypeScript application with a focus on accessibility and user experience in
-                  a health context.
-                </div>
-              </div>
-
-              <div class="project-tags">
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">Web Development</span>
-                <span class="tech-tag">Health Tech</span>
-              </div>
-
-              <div class="project-links">
-                <a href="https://github.com/Bhavya-0801/Aarogya-Darpan" target="_blank" rel="noopener noreferrer"
-                  class="project-link-action">
-                  <span>View on GitHub</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 02: GyaanSetu -->
-          <article class="project-article" data-category="web" data-reveal="fade-up" data-delay="100">
-            <div class="project-media-col">
-              <div class="project-frame">
-                <span class="project-offset-badge">EDUCATION</span>
-                <img src="/assets/project-kanso.svg" alt="GyaanSetu education platform" class="project-schematic"
-                  loading="lazy">
-              </div>
-            </div>
-            <div class="project-info-col">
-              <div class="project-header-meta">
-                <span class="project-index">PROJ // 02</span>
-                <span class="project-year">2026 · ED-TECH</span>
-              </div>
-              <h3 class="project-heading">GyaanSetu</h3>
-              <p class="project-tagline">Educational Bridge Platform</p>
-              <p class="project-desc">
-                GyaanSetu (meaning "bridge of knowledge" in Hindi) is a JavaScript-based educational platform aimed at
-                connecting learners with resources and opportunities. Built to democratize access to quality learning.
-              </p>
-
-              <div class="project-highlights-box">
-                <div class="highlights-label">What I Learned</div>
-                <div class="highlights-text">
-                  Building a platform-oriented application that serves a socially relevant purpose, focusing on
-                  usability and content discoverability.
-                </div>
-              </div>
-
-              <div class="project-tags">
-                <span class="tech-tag">JavaScript</span>
-                <span class="tech-tag">Ed-Tech</span>
-                <span class="tech-tag">Web Development</span>
-              </div>
-
-              <div class="project-links">
-                <a href="https://github.com/Bhavya-0801/GyaanSetu" target="_blank" rel="noopener noreferrer"
-                  class="project-link-action">
-                  <span>View on GitHub</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 03: Makerspace AI Chatbot -->
-          <article class="project-article" data-category="web ai" data-reveal="fade-up" data-delay="100">
-            <div class="project-media-col">
-              <div class="project-frame">
-                <span class="project-offset-badge">AI CHATBOT</span>
-                <img src="/assets/project-atelier.svg" alt="Makerspace AI Chatbot interface" class="project-schematic"
-                  loading="lazy">
-              </div>
-            </div>
-            <div class="project-info-col">
-              <div class="project-header-meta">
-                <span class="project-index">PROJ // 03</span>
-                <span class="project-year">2025 · AI</span>
-              </div>
-              <h3 class="project-heading">Makerspace AI Chatbot</h3>
-              <p class="project-tagline">Personal AI Assistant Built in JavaScript</p>
-              <p class="project-desc">
-                A personal chatbot application built with JavaScript, designed for maker and tinkerer communities.
-                Provides conversational assistance for project ideas, component queries, and technical guidance in a
-                makerspace context.
-              </p>
-
-              <div class="project-highlights-box">
-                <div class="highlights-label">What I Learned</div>
-                <div class="highlights-text">
-                  Integrating conversational AI APIs with a clean frontend interface, and designing context-aware
-                  responses for a niche technical audience.
-                </div>
-              </div>
-
-              <div class="project-tags">
-                <span class="tech-tag">JavaScript</span>
-                <span class="tech-tag">AI / Chatbot</span>
-                <span class="tech-tag">Web API</span>
-              </div>
-
-              <div class="project-links">
-                <a href="https://github.com/Bhavya-0801/Makerspace-AI-Chatbot" target="_blank" rel="noopener noreferrer"
-                  class="project-link-action">
-                  <span>View on GitHub</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 04: Face &amp; Eye Detection -->
-          <article class="project-article" data-category="ai" data-reveal="fade-up" data-delay="100">
-            <div class="project-media-col">
-              <div class="project-frame">
-                <span class="project-offset-badge">COMPUTER VISION</span>
-                <img src="/assets/project-spectra.svg" alt="Face and eye detection system visualization"
-                  class="project-schematic" loading="lazy">
-              </div>
-            </div>
-            <div class="project-info-col">
-              <div class="project-header-meta">
-                <span class="project-index">PROJ // 04</span>
-                <span class="project-year">2025 · COMPUTER VISION</span>
-              </div>
-              <h3 class="project-heading">Face &amp; Eye Detection</h3>
-              <p class="project-tagline">Real-Time Detection with OpenCV &amp; Haar Cascades</p>
-              <p class="project-desc">
-                A computer vision project that detects faces and eyes in real time using OpenCV and Haar cascade
-                classifiers. Built in Python, this system demonstrates the fundamentals of classical machine learning
-                applied to image processing.
-              </p>
-
-              <div class="project-highlights-box">
-                <div class="highlights-label">What I Learned</div>
-                <div class="highlights-text">
-                  Working with OpenCV's cascade classifier pipeline, understanding how Haar features are computed, and
-                  optimizing frame processing for real-time performance.
-                </div>
-              </div>
-
-              <div class="project-tags">
-                <span class="tech-tag">Python</span>
-                <span class="tech-tag">OpenCV</span>
-                <span class="tech-tag">Haar Cascades</span>
-                <span class="tech-tag">Computer Vision</span>
-              </div>
-
-              <div class="project-links">
-                <a href="https://github.com/Bhavya-0801/Face_eye-detection" target="_blank" rel="noopener noreferrer"
-                  class="project-link-action">
-                  <span>View on GitHub</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 05: Hand Gesture Mouse -->
-          <article class="project-article" data-category="ai hardware" data-reveal="fade-up" data-delay="100">
-            <div class="project-media-col">
-              <div class="project-frame">
-                <span class="project-offset-badge">HCI PROJECT</span>
-                <img src="/assets/project-vespera.svg" alt="Hand Gesture Mouse control system diagram"
-                  class="project-schematic" loading="lazy">
-              </div>
-            </div>
-            <div class="project-info-col">
-              <div class="project-header-meta">
-                <span class="project-index">PROJ // 05</span>
-                <span class="project-year">2025 · HCI / HARDWARE</span>
-              </div>
-              <h3 class="project-heading">Hand Gesture Mouse</h3>
-              <p class="project-tagline">Touch-Free Mouse Control via MPU6050 &amp; Arduino</p>
-              <p class="project-desc">
-                A gesture-based mouse control system using an MPU6050 accelerometer sensor and Arduino Nano. Hand
-                movements are captured via accelerometer data and transmitted to a PC through serial communication. A
-                Python script processes the data to control cursor movement and clicks in real time — enabling
-                touch-free human-computer interaction.
-              </p>
-
-              <div class="project-highlights-box">
-                <div class="highlights-label">What I Learned</div>
-                <div class="highlights-text">
-                  Bridging the hardware/software gap: reading raw IMU sensor data, parsing serial streams in Python, and
-                  mapping physical gestures to OS-level input events.
-                </div>
-              </div>
-
-              <div class="project-tags">
-                <span class="tech-tag">Python</span>
-                <span class="tech-tag">Arduino Nano</span>
-                <span class="tech-tag">MPU6050 IMU</span>
-                <span class="tech-tag">Serial Communication</span>
-                <span class="tech-tag">HCI</span>
-              </div>
-
-              <div class="project-links">
-                <a href="https://github.com/Bhavya-0801/Hand_Gesture-Mouse" target="_blank" rel="noopener noreferrer"
-                  class="project-link-action">
-                  <span>View on GitHub</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 06: 3-Axis ArmBot -->
-          <article class="project-article" data-category="hardware" data-reveal="fade-up" data-delay="100">
-            <div class="project-media-col">
-              <div class="project-frame">
-                <span class="project-offset-badge">ROBOTICS</span>
-                <img src="/assets/project-kanso.svg" alt="3-Axis Robotic ArmBot diagram" class="project-schematic"
-                  loading="lazy">
-              </div>
-            </div>
-            <div class="project-info-col">
-              <div class="project-header-meta">
-                <span class="project-index">PROJ // 06</span>
-                <span class="project-year">2025 · ROBOTICS</span>
-              </div>
-              <h3 class="project-heading">3-Axis ArmBot</h3>
-              <p class="project-tagline">3-Axis Robotic Arm with Arduino Uno &amp; Servo Motors</p>
-              <p class="project-desc">
-                A beginner-friendly yet fully functional 3-Axis Robotic Armbot designed and built using an Arduino Uno,
-                three SG90 servo motors, and a breadboard. The project explores the fundamentals of servo motor control,
-                inverse kinematics, and how 3-axis robotic systems operate in real life.
-              </p>
-
-              <div class="project-highlights-box">
-                <div class="highlights-label">What I Learned</div>
-                <div class="highlights-text">
-                  Understanding inverse kinematics geometry, coordinating multiple servo motors simultaneously, and
-                  translating mathematical motion planning into physical hardware movement.
-                </div>
-              </div>
-
-              <div class="project-tags">
-                <span class="tech-tag">Arduino Uno</span>
-                <span class="tech-tag">SG90 Servo Motors</span>
-                <span class="tech-tag">Inverse Kinematics</span>
-                <span class="tech-tag">Embedded Systems</span>
-                <span class="tech-tag">Robotics</span>
-              </div>
-
-              <div class="project-links">
-                <a href="https://github.com/Bhavya-0801/3-Ais-ArmBot" target="_blank" rel="noopener noreferrer"
-                  class="project-link-action">
-                  <span>View on GitHub</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 07: SAJAG -->
-          <article class="project-article" data-category="hardware ai" data-reveal="fade-up" data-delay="100">
-            <div class="project-media-col">
-              <div class="project-frame">
-                <span class="project-offset-badge">SIH HACKATHON 2026</span>
-                <img src="/assets/project-spectra.svg" alt="SAJAG quadruped inspection robot diagram"
-                  class="project-schematic" loading="lazy">
-              </div>
-            </div>
-            <div class="project-info-col">
-              <div class="project-header-meta">
-                <span class="project-index">PROJ // 07</span>
-                <span class="project-year">2026 · ROBOTICS / EMBEDDED</span>
-              </div>
-              <h3 class="project-heading">SAJAG — Quadruped Inspection Robot</h3>
-              <p class="project-tagline">Railway Security Robot · 7th / 100 Teams · ₹2,100 Prize</p>
-              <p class="project-desc">
-                A 4-legged autonomous inspection robot designed for Indian Railways security — letting personnel
-                remotely
-                explore dangerous or inaccessible areas without direct human exposure. Equipped with live camera feed,
-                ultrasonic obstacle detection, gas sensing, IMU orientation monitoring, and a web dashboard for remote
-                control. Built in 32 hours as <strong>Tech Lead</strong> of Team Zenith at JECRC HackQuest × Smart India
-                Hackathon 2026.
-              </p>
-
-              <div class="project-highlights-box">
-                <div class="highlights-label">Hackathon Result</div>
-                <div class="highlights-text">
-                  7th place out of 100 teams — qualified for the national round, awarded ₹2,100 cash prize. Responsible
-                  for full technical architecture: ESP32 integration, servo driver, sensor fusion, and wireless comms.
-                </div>
-              </div>
-
-              <div class="project-tags">
-                <span class="tech-tag">ESP32</span>
-                <span class="tech-tag">Quadruped Robotics</span>
-                <span class="tech-tag">Servo Motors (×8)</span>
-                <span class="tech-tag">Ultrasonic Sensing</span>
-                <span class="tech-tag">Gas Sensors</span>
-                <span class="tech-tag">IMU</span>
-                <span class="tech-tag">Web Dashboard</span>
-              </div>
-
-              <div class="project-links">
-                <a href="https://www.linkedin.com/posts/bhavya-jindal-171363367_smartindiahackathon-sih2026-jecrcuniversity-activity-7510322569325993984-re93"
-                  target="_blank" rel="noopener noreferrer" class="project-link-action">
-                  <span>View on LinkedIn</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================================================================
-         ABOUT SECTION
-         ================================================================ -->
-    <section class="about-section" id="about" aria-labelledby="about-heading">
-      <div class="container">
-
-        <div class="section-header" data-reveal="fade-up">
-          <span class="section-label">02 / About Me</span>
-          <h2 class="section-title" id="about-heading">Passionate about Technology &amp; Impact</h2>
-        </div>
-
-        <div class="about-grid">
-
-          <!-- Left Column: Narrative Biography -->
-          <div class="about-narrative" data-reveal="fade-right">
-            <div class="about-portrait-card">
-              <div class="about-portrait-frame">
-                <img src="/assets/portrait-hero.jpg" alt="Bhavya Jindal" class="about-portrait-img" width="476"
-                  height="476" loading="lazy">
-              </div>
-              <div class="about-portrait-caption">
-                <span>BHAVYA JINDAL · 2026</span>
-                <span>JECRC UNIVERSITY</span>
-              </div>
-            </div>
-
-            <div class="about-prose">
-              <p>
-                I'm Bhavya Jindal, a B.Tech Computer Science student at JECRC University in Jaipur, Rajasthan.
-                I'm passionate about technology, innovation, and developing solutions that have real-world impact.
-              </p>
-
-              <p class="lead">
-                "Technology is most powerful when it solves real problems for real people."
-              </p>
-
-              <p>
-                My work spans multiple domains — from building full-stack web applications and AI-powered tools, to
-                wiring up Arduino-based robotics and computer vision systems. I love the moment an idea becomes
-                something tangible and useful.
-              </p>
-
-              <p>
-                Outside of coding, I explore new technologies, work on hardware projects, and look for ways to bridge
-                the gap between software and the physical world.
-              </p>
-            </div>
+      <section class="band blue cosmatrix" aria-labelledby="cosmatrix">
+        <div class="wrap cols wide-right">
+          <div class="text">
+            <h2 id="cosmatrix">COSMATRIX</h2>
+            <p class="lead">A dashboard for seeing where dark matter shows up in 175 real galaxies.</p>
+            <p>Stars at the edge of a galaxy move faster than its visible matter can explain. COSMATRIX plots that gap for every galaxy in the SPARC survey, estimates the mass behind it and flags readings that look wrong.</p>
+            <p>I built the dashboard and joined up the work of our three-person team: Purva on the data, Suyash on the physics.</p>
+            <p class="made">Built with Python and Streamlit.</p>
+            <p class="links"><a href="https://github.com/Bhavya-0801/COSMATRIX">Source code</a></p>
           </div>
-
-          <!-- Right Column: Technical Skills &amp; Background -->
-          <div class="about-capabilities" data-reveal="fade-left">
-
-            <!-- Education -->
-            <div class="capability-card">
-              <div class="capability-heading">
-                <span>Education</span>
-                <span class="capability-pill">Current</span>
-              </div>
-              <p class="capability-summary">
-                B.Tech in Computer Science and Engineering at JECRC University, Jaipur, Rajasthan.
-              </p>
-              <div class="capability-skills-list">
-                <span class="skill-badge">B.Tech CSE</span>
-                <span class="skill-badge">JECRC University</span>
-                <span class="skill-badge">Jaipur, Rajasthan</span>
-                <span class="skill-badge">Enrolled 2025</span>
-              </div>
-            </div>
-
-            <!-- Languages &amp; Technologies -->
-            <div class="capability-card">
-              <div class="capability-heading">
-                <span>Languages &amp; Technologies</span>
-                <span class="capability-pill">Skills</span>
-              </div>
-              <p class="capability-summary">
-                Building across the stack — from web interfaces to embedded hardware.
-              </p>
-              <div class="capability-skills-list">
-                <span class="skill-badge">Python</span>
-                <span class="skill-badge">JavaScript</span>
-                <span class="skill-badge">TypeScript</span>
-                <span class="skill-badge">HTML &amp; CSS</span>
-                <span class="skill-badge">Arduino (C++)</span>
-                <span class="skill-badge">OpenCV</span>
-                <span class="skill-badge">ESP32</span>
-                <span class="skill-badge">Web APIs</span>
-                <span class="skill-badge">Serial Communication</span>
-              </div>
-            </div>
-
-            <!-- Quick Facts -->
-            <div class="capability-card">
-              <div class="capability-heading">
-                <span>At a Glance</span>
-                <span class="capability-pill">Profile</span>
-              </div>
-              <div class="about-quick-facts">
-                <div class="quick-fact-row">
-                  <span class="quick-fact-label">University</span>
-                  <span class="quick-fact-val">JECRC University</span>
-                </div>
-                <div class="quick-fact-row">
-                  <span class="quick-fact-label">Degree</span>
-                  <span class="quick-fact-val">B.Tech CSE</span>
-                </div>
-                <div class="quick-fact-row">
-                  <span class="quick-fact-label">Year</span>
-                  <span class="quick-fact-val">1st Year · 2025 Batch</span>
-                </div>
-                <div class="quick-fact-row">
-                  <span class="quick-fact-label">Location</span>
-                  <span class="quick-fact-val">Jaipur, Rajasthan</span>
-                </div>
-                <div class="quick-fact-row">
-                  <span class="quick-fact-label">Focus</span>
-                  <span class="quick-fact-val">Web · AI · Embedded</span>
-                </div>
-                <div class="quick-fact-row">
-                  <span class="quick-fact-label">Status</span>
-                  <span class="quick-fact-val">Open to Collaborations</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Areas of Interest -->
-            <div class="ethos-block">
-              <h3 class="ethos-title">Areas of Interest</h3>
-              <ul class="ethos-list">
-                <li class="ethos-item">
-                  <span class="ethos-bullet">01.</span>
-                  <div><strong>Web &amp; App Development:</strong> Building full-stack applications with TypeScript and
-                    JavaScript that are fast, accessible, and genuinely useful.</div>
-                </li>
-                <li class="ethos-item">
-                  <span class="ethos-bullet">02.</span>
-                  <div><strong>AI &amp; Computer Vision:</strong> Applying machine learning and image processing — from
-                    real-time face detection to AI chatbots — to solve human-facing problems.</div>
-                </li>
-                <li class="ethos-item">
-                  <span class="ethos-bullet">03.</span>
-                  <div><strong>Hardware &amp; Embedded Systems:</strong> Bridging software and the physical world
-                    through Arduino, ESP32, sensors, and robotics — turning ideas into things you can hold.</div>
-                </li>
-              </ul>
-            </div>
-
-          </div>
-
+          <figure>
+            <svg class="curve" viewBox="0 0 660 400" role="img" aria-label="Rotation curve of galaxy NGC 3198. Measured speed stays near 150 km/s out to 44 kiloparsecs, while the speed visible matter can explain falls to about 78 km/s."><path class="grid" d="M64 350H624"/><text x="54" y="356" text-anchor="end">0</text><path class="grid" d="M64 256H624"/><text x="54" y="262" text-anchor="end">50</text><path class="grid" d="M64 162H624"/><text x="54" y="168" text-anchor="end">100</text><path class="grid" d="M64 68H624"/><text x="54" y="74" text-anchor="end">150</text><text x="64" y="378" text-anchor="middle">0</text><text x="188" y="378" text-anchor="middle">10</text><text x="313" y="378" text-anchor="middle">20</text><text x="437" y="378" text-anchor="middle">30</text><text x="562" y="378" text-anchor="middle">40</text><path class="gap" d="M68.0 304.1L72.0 268.5L75.9 264.4L79.9 239.9L84.0 220.5L88.0 205.2L91.9 195.6L96.0 186.4L100.0 166.3L103.9 161.8L108.1 148.6L111.9 137.3L115.9 129.8L120.0 126.0L124.0 110.9L128.1 101.5L131.9 97.8L135.9 92.1L139.9 86.5L144.0 82.7L147.9 78.9L151.9 75.2L164.1 73.3L176.5 71.4L188.9 63.9L201.4 58.2L214.0 56.4L238.8 54.5L264.0 62.0L289.6 62.0L313.5 60.1L339.3 62.0L363.0 67.6L388.8 69.5L414.4 71.4L438.3 75.2L464.0 73.3L487.9 71.4L513.5 71.4L539.3 69.5L563.0 67.6L588.8 67.6L612.6 69.5L612.6 203.1L588.8 199.7L563.0 198.7L539.3 196.8L513.5 194.6L487.9 192.1L464.0 188.6L438.3 183.4L414.4 178.4L388.8 174.0L363.0 168.3L339.3 161.2L313.5 153.7L289.6 146.9L264.0 135.1L238.8 118.4L214.0 108.0L201.4 106.2L188.9 104.8L176.5 100.9L164.1 92.7L151.9 83.6L147.9 81.2L144.0 82.2L139.9 87.0L135.9 92.7L131.9 99.0L128.1 106.2L124.0 113.8L120.0 123.1L115.9 132.6L111.9 145.7L108.1 159.5L103.9 173.4L100.0 182.5L96.0 182.6L91.9 186.2L88.0 193.4L84.0 191.5L79.9 194.3L75.9 201.3L72.0 211.3L68.0 230.9Z"/><path class="bar" d="M68.0 230.9L72.0 211.3L75.9 201.3L79.9 194.3L84.0 191.5L88.0 193.4L91.9 186.2L96.0 182.6L100.0 182.5L103.9 173.4L108.1 159.5L111.9 145.7L115.9 132.6L120.0 123.1L124.0 113.8L128.1 106.2L131.9 99.0L135.9 92.7L139.9 87.0L144.0 82.2L147.9 81.2L151.9 83.6L164.1 92.7L176.5 100.9L188.9 104.8L201.4 106.2L214.0 108.0L238.8 118.4L264.0 135.1L289.6 146.9L313.5 153.7L339.3 161.2L363.0 168.3L388.8 174.0L414.4 178.4L438.3 183.4L464.0 188.6L487.9 192.1L513.5 194.6L539.3 196.8L563.0 198.7L588.8 199.7L612.6 203.1"/><path class="err" d="M68.0 350.0V236.5"/><circle cx="68.0" cy="304.1" r="5"/><path class="err" d="M72.0 299.2V237.8"/><circle cx="72.0" cy="268.5" r="5"/><path class="err" d="M75.9 294.7V234.0"/><circle cx="75.9" cy="264.4" r="5"/><path class="err" d="M79.9 268.9V210.9"/><circle cx="79.9" cy="239.9" r="5"/><path class="err" d="M84.0 234.8V206.2"/><circle cx="84.0" cy="220.5" r="5"/><path class="err" d="M88.0 224.6V185.9"/><circle cx="88.0" cy="205.2" r="5"/><path class="err" d="M91.9 210.9V180.4"/><circle cx="91.9" cy="195.6" r="5"/><path class="err" d="M96.0 200.7V172.1"/><circle cx="96.0" cy="186.4" r="5"/><path class="err" d="M100.0 172.0V160.6"/><circle cx="100.0" cy="166.3" r="5"/><path class="err" d="M103.9 171.8V151.8"/><circle cx="103.9" cy="161.8" r="5"/><path class="err" d="M108.1 162.7V134.5"/><circle cx="108.1" cy="148.6" r="5"/><path class="err" d="M111.9 151.1V123.5"/><circle cx="111.9" cy="137.3" r="5"/><path class="err" d="M115.9 139.6V120.0"/><circle cx="115.9" cy="129.8" r="5"/><path class="err" d="M120.0 136.7V115.3"/><circle cx="120.0" cy="126.0" r="5"/><path class="err" d="M124.0 121.1V100.8"/><circle cx="124.0" cy="110.9" r="5"/><path class="err" d="M128.1 109.7V93.4"/><circle cx="128.1" cy="101.5" r="5"/><path class="err" d="M131.9 102.2V93.3"/><circle cx="131.9" cy="97.8" r="5"/><path class="err" d="M135.9 93.8V90.4"/><circle cx="135.9" cy="92.1" r="5"/><path class="err" d="M139.9 91.8V81.1"/><circle cx="139.9" cy="86.5" r="5"/><path class="err" d="M144.0 84.4V81.0"/><circle cx="144.0" cy="82.7" r="5"/><path class="err" d="M147.9 81.3V76.6"/><circle cx="147.9" cy="78.9" r="5"/><path class="err" d="M151.9 78.1V72.2"/><circle cx="151.9" cy="75.2" r="5"/><path class="err" d="M164.1 78.9V67.6"/><circle cx="164.1" cy="73.3" r="5"/><path class="err" d="M176.5 77.1V65.8"/><circle cx="176.5" cy="71.4" r="5"/><path class="err" d="M188.9 67.6V60.1"/><circle cx="188.9" cy="63.9" r="5"/><path class="err" d="M201.4 62.0V54.5"/><circle cx="201.4" cy="58.2" r="5"/><path class="err" d="M214.0 60.1V52.6"/><circle cx="214.0" cy="56.4" r="5"/><path class="err" d="M238.8 58.2V50.7"/><circle cx="238.8" cy="54.5" r="5"/><path class="err" d="M264.0 65.8V58.2"/><circle cx="264.0" cy="62.0" r="5"/><path class="err" d="M289.6 65.8V58.2"/><circle cx="289.6" cy="62.0" r="5"/><path class="err" d="M313.5 63.9V56.4"/><circle cx="313.5" cy="60.1" r="5"/><path class="err" d="M339.3 65.8V58.2"/><circle cx="339.3" cy="62.0" r="5"/><path class="err" d="M363.0 71.4V63.9"/><circle cx="363.0" cy="67.6" r="5"/><path class="err" d="M388.8 73.3V65.8"/><circle cx="388.8" cy="69.5" r="5"/><path class="err" d="M414.4 75.2V67.6"/><circle cx="414.4" cy="71.4" r="5"/><path class="err" d="M438.3 78.9V71.4"/><circle cx="438.3" cy="75.2" r="5"/><path class="err" d="M464.0 77.1V69.5"/><circle cx="464.0" cy="73.3" r="5"/><path class="err" d="M487.9 75.2V67.6"/><circle cx="487.9" cy="71.4" r="5"/><path class="err" d="M513.5 75.2V67.6"/><circle cx="513.5" cy="71.4" r="5"/><path class="err" d="M539.3 73.3V65.8"/><circle cx="539.3" cy="69.5" r="5"/><path class="err" d="M563.0 71.4V63.9"/><circle cx="563.0" cy="67.6" r="5"/><path class="err" d="M588.8 73.3V62.0"/><circle cx="588.8" cy="67.6" r="5"/><path class="err" d="M612.6 75.2V63.9"/><circle cx="612.6" cy="69.5" r="5"/><text class="big" x="330" y="47">Measured speed</text><text class="big y" x="330" y="233">Visible matter only</text></svg>
+            <figcaption>Galaxy NGC 3198, from the project's own data. Speed in km/s against distance from the centre in kiloparsecs. The shaded gap is what dark matter has to account for.</figcaption>
+          </figure>
         </div>
+      </section>
 
-      </div>
-    </section>
-
-    <!-- ================================================================
-         ACHIEVEMENTS, CERTIFICATIONS & LEADERSHIP SECTION
-         ================================================================ -->
-    <section class="achievements-section" id="achievements" aria-labelledby="achievements-heading">
-      <div class="container">
-
-        <div class="section-header" data-reveal="fade-up">
-          <span class="section-label">03 / Recognition</span>
-          <h2 class="section-title" id="achievements-heading">Achievements &amp; Leadership</h2>
-          <p class="section-subtitle">
-            Highlights from hackathons, academic pursuits, and leadership roles that have shaped how I think and build.
-          </p>
+      <section class="band white aarogya" aria-labelledby="aarogya">
+        <div class="wrap cols wide-left">
+          <a class="shot" href="https://aarogya-darpan.vercel.app"><img src="/assets/aarogya-darpan.jpg" width="1383" height="866" alt="Aarogya Darpan home page, headed Modern Healthcare, Completely Digital" loading="lazy"></a>
+          <div class="text">
+            <h2 id="aarogya">Aarogya Darpan</h2>
+            <p class="lead">Hospital records, appointments and prescriptions in one system.</p>
+            <p>Patients, doctors, reception, labs, pharmacies and admins each get their own portal, in English or Hindi. A doctor has to ask before opening a patient's history, and the patient decides.</p>
+            <p class="made">Built with Next.js, TypeScript, Supabase and the OpenAI API.</p>
+            <p class="links"><a href="https://aarogya-darpan.vercel.app">Open Aarogya Darpan</a> <a href="https://github.com/Bhavya-0801/Aarogya-Darpan">Source code</a></p>
+          </div>
         </div>
+      </section>
 
-        <div class="achievements-grid" data-reveal="fade-up">
-
-          <!-- Hackathon Achievement -->
-          <div class="achievement-card achievement-card--highlight">
-            <div class="achievement-card-header">
-              <span class="achievement-icon">🏆</span>
-              <span class="achievement-category">HACKATHON</span>
-            </div>
-            <h3 class="achievement-title">Smart India Hackathon 2026</h3>
-            <p class="achievement-subtitle">JECRC HackQuest × SIH 2026 — 7th / 100 Teams</p>
-            <p class="achievement-desc">
-              Led the technical architecture of <strong>SAJAG</strong>, a quadruped robotic inspection system for Indian
-              Railways, as <strong>Tech Lead of Team Zenith</strong>. Designed and implemented the ESP32 integration,
-              servo driver, sensor fusion (ultrasonic + gas + IMU), wireless comms, and web dashboard — in 32 hours.
-            </p>
-            <div class="achievement-meta-strip">
-              <span class="achievement-badge">₹2,100 Prize</span>
-              <span class="achievement-badge">National Round Qualifier</span>
-              <span class="achievement-badge">Team Zenith</span>
-            </div>
-          </div>
-
-          <!-- Tech Lead Role -->
-          <div class="achievement-card">
-            <div class="achievement-card-header">
-              <span class="achievement-icon">⚡</span>
-              <span class="achievement-category">LEADERSHIP</span>
-            </div>
-            <h3 class="achievement-title">Tech Lead — Team Zenith</h3>
-            <p class="achievement-subtitle">JECRC HackQuest × SIH 2026</p>
-            <p class="achievement-desc">
-              Served as the sole technical lead for a 6-member cross-functional team. Responsible for hardware–software
-              integration, real-time system architecture, and guiding the team from concept to working prototype under
-              competition pressure.
-            </p>
-            <div class="achievement-meta-strip">
-              <span class="achievement-badge">Hardware Lead</span>
-              <span class="achievement-badge">Systems Architecture</span>
-              <span class="achievement-badge">32-Hour Sprint</span>
-            </div>
-          </div>
-
-          <!-- Learning &amp; Skills -->
-          <div class="achievement-card">
-            <div class="achievement-card-header">
-              <span class="achievement-icon">📚</span>
-              <span class="achievement-category">LEARNING</span>
-            </div>
-            <h3 class="achievement-title">Self-Directed Technical Growth</h3>
-            <p class="achievement-subtitle">Ongoing · 2025–Present</p>
-            <p class="achievement-desc">
-              Built a diverse technical portfolio within the first year of university — spanning full-stack web
-              development, computer vision, hardware prototyping, and robotics — all through hands-on projects and
-              self-directed learning outside the curriculum.
-            </p>
-            <div class="achievement-meta-strip">
-              <span class="achievement-badge">7 Projects</span>
-              <span class="achievement-badge">5 Tech Domains</span>
-              <span class="achievement-badge">GitHub · 8 Repos</span>
-            </div>
-          </div>
-
-          <!-- Current Focus -->
-          <div class="achievement-card">
-            <div class="achievement-card-header">
-              <span class="achievement-icon">🎯</span>
-              <span class="achievement-category">FOCUS</span>
-            </div>
-            <h3 class="achievement-title">Open to Collaborations &amp; Opportunities</h3>
-            <p class="achievement-subtitle">Available Now</p>
-            <p class="achievement-desc">
-              Actively seeking internships, hackathon teams, research collaborations, and open-source contributions in
-              the domains of AI, embedded systems, and full-stack web development. Particularly interested in projects
-              with meaningful real-world applications.
-            </p>
-            <div class="achievement-meta-strip">
-              <span class="achievement-badge">Internships</span>
-              <span class="achievement-badge">Hackathons</span>
-              <span class="achievement-badge">Open Source</span>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================================================================
-         CONTACT SECTION
-         ================================================================ -->
-    <section class="contact-section" id="contact" aria-labelledby="contact-heading">
-      <div class="container">
-
-        <div class="section-header" data-reveal="fade-up">
-          <span class="section-label">04 / Contact</span>
-          <h2 class="section-title" id="contact-heading">Let's Connect</h2>
-          <p class="section-subtitle">
-            Whether you want to collaborate on a project, discuss an idea, or just say hello — I'm always happy to talk.
-            Reach out through any of the channels below.
-          </p>
-        </div>
-
-        <div class="contact-grid">
-
-          <!-- Left Column: Direct Access Details -->
-          <div class="contact-info-col">
-            <p class="contact-lead">
-              I'm a CS student open to collaborations, internship opportunities, hackathon teams, and interesting side
-              projects. Let's build something together.
-            </p>
-
-            <!-- Direct Email Action Box -->
-            <div class="email-action-box">
-              <div class="email-box-label">Email</div>
-              <div class="email-address-row">
-                <span class="email-address-text">bhavyajindal830@gmail.com</span>
-                <button class="copy-email-btn" id="copy-email-btn"
-                  aria-label="Copy Bhavya's email address to clipboard">
-                  <span>Copy Address</span>
-                </button>
-              </div>
-              <div class="copy-toast" id="copy-toast" role="status">
-                ✓ Copied to clipboard.
-              </div>
-            </div>
-
-            <!-- Metadata Details -->
-            <div class="contact-meta-strip">
-              <div class="meta-row">
-                <span class="meta-label">LOCATION</span>
-                <span class="meta-val">Jaipur, Rajasthan, India</span>
-              </div>
-              <div class="meta-row">
-                <span class="meta-label">LOCAL TIME</span>
-                <span class="meta-val" id="ist-clock">Loading IST...</span>
-              </div>
-              <div class="meta-row">
-                <span class="meta-label">STATUS</span>
-                <span class="meta-val">Open to Collaborations &amp; Opportunities</span>
-              </div>
-            </div>
-
-            <!-- Professional Links -->
-            <div>
-              <div class="email-box-label" style="margin-bottom: 0.75rem;">Find Me Online</div>
-              <div class="social-links-list">
-                <a href="https://github.com/Bhavya-0801" target="_blank" rel="noopener noreferrer"
-                  class="social-link-item">
-                  <span>GitHub</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-                <a href="https://www.linkedin.com/in/bhavya-jindal-171363367/" target="_blank" rel="noopener noreferrer"
-                  class="social-link-item">
-                  <span>LinkedIn</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Right Column: Contact Form -->
-          <div class="contact-form-card">
-            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--color-text-main);">Send
-              a Message</h3>
-            <p style="font-size: 0.875rem; color: var(--color-text-muted); margin-bottom: 1.5rem;">
-              Fill this out and I'll get back to you as soon as I can.
-            </p>
-
-            <form id="contact-form" novalidate>
-              <div class="form-group">
-                <label for="name" class="form-label">Your Name</label>
-                <input type="text" id="name" name="name" class="form-input" placeholder="e.g. Ananya Sharma" required
-                  autocomplete="name">
-              </div>
-
-              <div class="form-group">
-                <label for="email" class="form-label">Email Address</label>
-                <input type="email" id="email" name="email" class="form-input" placeholder="ananya@example.com" required
-                  autocomplete="email">
-              </div>
-
-              <div class="form-group">
-                <label for="topic" class="form-label">What's it about?</label>
-                <select id="topic" name="topic" class="form-select">
-                  <option value="collab">Project Collaboration</option>
-                  <option value="internship">Internship / Opportunity</option>
-                  <option value="hackathon">Hackathon / Team Up</option>
-                  <option value="general">Other...</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="message" class="form-label">Message</label>
-                <textarea id="message" name="message" class="form-textarea"
-                  placeholder="Tell me what you have in mind..." required></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary" style="width: 100%;">
-                <span>Send Message</span>
-                <span class="btn-icon" aria-hidden="true">→</span>
-              </button>
-
-              <div id="form-status" class="form-status-message" role="alert"></div>
-            </form>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="site-footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-grid">
-
-        <div>
-          <div class="footer-brand">Bhavya<span style="color: var(--color-mocha);">.</span></div>
-          <p class="footer-tagline">
-            CS student &amp; developer from Jaipur. Building web apps, AI tools, and hardware projects — one commit
-            at a time.
-          </p>
-        </div>
-
-        <div class="footer-nav-col">
-          <div class="footer-nav-title">Navigation</div>
-          <ul class="footer-links-list">
-            <li><a href="#hero" class="footer-link">Home</a></li>
-            <li><a href="#work" class="footer-link">Projects</a></li>
-            <li><a href="#about" class="footer-link">About Me</a></li>
-            <li><a href="#achievements" class="footer-link">Achievements</a></li>
-            <li><a href="#contact" class="footer-link">Contact</a></li>
+      <section class="band white more" aria-labelledby="more">
+        <div class="wrap">
+          <h2 id="more">Smaller builds</h2>
+          <ul class="builds">
+            <li><h3><a href="https://github.com/Bhavya-0801/Hand-Gesture-Robo-Arm">Hand-tracked robot arm</a></h3><p>A webcam follows your hand and four servos copy it. MediaPipe finds the hand; Python sends the angles to an Arduino.</p><span>2026</span></li>
+            <li><h3><a href="https://github.com/Bhavya-0801/GyaanSetu">GyaanSetu</a></h3><p>A learning site where retired professionals teach. Has courses, mentor dashboards, reward coins and certificates. JavaScript and Node.</p><span>2026</span></li>
+            <li><h3><a href="https://github.com/Bhavya-0801/Hand_Gesture-Mouse">Hand gesture mouse</a></h3><p>Tilt your hand to move the cursor, turn it over to click. An MPU6050 motion sensor on an Arduino Nano.</p><span>2025</span></li>
+            <li><h3><a href="https://github.com/Bhavya-0801/3-Ais-ArmBot">3-axis robot arm</a></h3><p>Three servos driven from sliders on a web page, over Web Serial to an Arduino Uno.</p><span>2025</span></li>
+            <li><h3><a href="https://github.com/Bhavya-0801/Makerspace-AI-Chatbot">Makerspace chatbot</a></h3><p>Answers questions about the makerspace, its machines and how to join, in English and Hinglish. Plain JavaScript.</p><span>2025</span></li>
+            <li><h3><a href="https://github.com/Bhavya-0801/Face_eye-detection">Face and eye detection</a></h3><p>Finds faces and eyes in live webcam video with OpenCV's Haar cascades.</p><span>2025</span></li>
           </ul>
         </div>
+      </section>
+    </div>
 
-      </div>
-
-      <div class="footer-bottom">
-        <div>
-          &copy; 2026 Bhavya Jindal. Handcrafted with HTML, CSS &amp; JavaScript.
+    <section class="band pink about" id="about" aria-labelledby="about-h">
+      <div class="wrap about-grid">
+        <img src="/assets/portrait-full.jpg" width="576" height="1024" alt="Bhavya Jindal, smiling, in a white polo shirt under a leafy arch" loading="lazy">
+        <div class="text">
+          <h2 id="about-h">I like it best when code moves something.</h2>
+          <p>I'm in the 2025 batch of B.Tech Computer Science and Engineering at JECRC University. Outside class I'm usually wiring up a robot or building the web app that goes with it.</p>
+          <p>I'm looking for internships, hackathon teams, research work and open-source projects, mostly in AI, embedded systems and full-stack web.</p>
+          <dl class="tools">
+            <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, Arduino C++, HTML and CSS</dd></div>
+            <div><dt>Web</dt><dd>Next.js, React, FastAPI, Supabase, Postgres, Tailwind</dd></div>
+            <div><dt>Vision and data</dt><dd>OpenCV, MediaPipe, Streamlit</dd></div>
+            <div><dt>Hardware</dt><dd>ESP32, Arduino Uno and Nano, servos, motion, gas and ultrasonic sensors</dd></div>
+          </dl>
         </div>
       </div>
-    </div>
-  </footer>
+    </section>
 
+    <section class="band marigold contact" id="contact" aria-labelledby="contact-h">
+      <div class="wrap cols">
+        <div class="text">
+          <h2 id="contact-h">Write to me</h2>
+          <p class="lead">Internships, hackathon teams, a project you're stuck on. All welcome.</p>
+          <p><a class="mail" href="mailto:bhavyajindal830@gmail.com">bhavyajindal830@gmail.com</a></p>
+          <button class="plain" id="copy" type="button">Copy email address</button>
+          <p class="links"><a href="https://github.com/Bhavya-0801">GitHub</a> <a href="https://www.linkedin.com/in/bhavya-jindal-171363367/">LinkedIn</a></p>
+        </div>
+        <form id="contact-form" novalidate>
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="topic">What it's about</label>
+            <select id="topic" name="topic"><option>Internship or job</option><option>Project collaboration</option><option>Hackathon team</option><option>Something else</option></select></div>
+          <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea></div>
+          <button class="button" type="submit">Send message</button>
+          <p id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><p>© 2026 Bhavya Jindal, Jaipur</p><a href="#top">Back to top</a></div></footer>
   <script type="module" src="/src/main.js"></script>
-  <script type="module" src="/src/animations.js"></script>
 </body>
-
 </html>

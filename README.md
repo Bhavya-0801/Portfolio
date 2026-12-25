@@ -1,21 +1,17 @@
-# Bhavya Jindal — Portfolio
+# Bhavya Jindal, portfolio
 
-Personal portfolio of **Bhavya Jindal**, B.Tech Computer Science student at JECRC University, Jaipur. Building technology across web development, AI & computer vision, and embedded robotics.
+Live at https://bhavya0801.vercel.app
 
-## 🚀 Built With
-- **Vanilla HTML5, CSS3 & JavaScript** (Zero external UI runtime dependencies)
-- **Vite** — High-performance frontend tooling
-- **Web3Forms** — Asynchronous contact form transmission
-- **Google Fonts** — Fraunces, Plus Jakarta Sans, JetBrains Mono
+Plain HTML, CSS and JavaScript, built with Vite. No runtime dependencies.
 
-## 🛠️ Local Development
+- `index.html` holds all the content. To add a project, copy a `<li>` in "Smaller builds" or a `<section class="band">`.
+- `src/style.css` holds the colours (marigold, servo blue, Jaipur pink) and layout.
+- `src/arm.js` draws the robot arm in the hero. Its limits, mapping and smoothing come from [Hand-Gesture-Robo-Arm](https://github.com/Bhavya-0801/Hand-Gesture-Robo-Arm).
+- `src/main.js` runs the contact form (Web3Forms) and the copy button.
+- `src/fonts` holds Anek Latin and Anek Devanagari by Ek Type, under the SIL Open Font License.
+
 ```bash
 npm install
 npm run dev
-```
-
-## 📦 Production Build
-```bash
 npm run build
 ```
-Outputs static bundle to `dist/`.
